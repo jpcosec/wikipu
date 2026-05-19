@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow Context Bundle",
+  "type": "object",
+  "properties": {
+    "task_id": {"type": "string"},
+    "inputs": {"type": "array"},
+    "artifacts": {"type": "array"}
+  },
+  "required": ["task_id"]
+}

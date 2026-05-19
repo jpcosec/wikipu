@@ -1,0 +1,39 @@
+name: wikipu
+version: 1.0.0
+exports:
+  - name: workflow_context_bundle
+    schema: contracts/schemas/workflow_context_bundle.schema.json
+consumes:
+  - name: sldb_document_payload
+    schema: contracts/schemas/sldb_document_payload.schema.json
+  - name: kgdb_graph_bundle
+    schema: contracts/schemas/kgdb_graph_bundle.schema.json
+  - name: ontology_audit_result
+    schema: contracts/schemas/ontology_audit_result.schema.json
+compatibility:
+  requires:
+    sldb:
+      url: /home/jp/proyectos/wikipu-ecosystem/sldb
+      branch: main
+      version: ">=0.1.0"
+    kgdb:
+      url: /home/jp/proyectos/wikipu-ecosystem/kgdb
+      branch: master
+      version: ">=0.1.0"
+    ontology:
+      url: /home/jp/proyectos/wikipu-ecosystem/ontology
+      branch: master
+      version: ">=0.1.0"
+export_surface:
+  package_name: wikipu
+  version: 1.0.0
+  commands: {}
+  aliases: {}
+  contracts:
+    workflow_context_bundle:
+      name: workflow_context_bundle
+      description: Workflow-facing context bundle emitted by the shell.
+      schema_ref: contracts/schemas/workflow_context_bundle.schema.json
+      version: 1.0.0
+  procedures: {}
+  surfaces: {}
