@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import networkx as nx
 import pytest
-from wiki_compiler.perception import build_status_report, classify_perturbation
+from agent.perception import build_status_report, classify_perturbation
 from wiki_compiler.contracts import KnowledgeNode, SystemIdentity, GitFacet
 from kgdb.graph import add_knowledge_node, save_graph
 from wiki_compiler.gates import add_gate

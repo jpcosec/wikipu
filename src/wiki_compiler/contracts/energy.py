@@ -1,4 +1,4 @@
-"""Energy and zone contracts owned by wikipu."""
+"""Energy and zone contracts owned by hum."""
 
 from pydantic import BaseModel, Field
 

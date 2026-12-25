@@ -2,7 +2,7 @@
 status: open
 priority: p1
 depends_on:
-  - drawers/requests/extract-kgdb-from-wikipu.md
+  - drawers/requests/extract-kgdb-from-hum.md
 created: 2026-04-22
 updated: 2026-04-23
 assigned_to: self
@@ -19,7 +19,7 @@ The split is about responsibility first — storage responsibility for `kgdb`, i
 - `sldb` stores facts as documents and maintains an index of them.
 - `kgdb` stores horizontal relations between those facts and exposes a generic traversal and query engine. It has no opinion about what relations mean.
 - `ontology` interprets the graph through domain knowledge: OWL reasoning, facet semantics, energy metrics, cleansing rules.
-- `wikipu` curates all three layers and decides how they are exposed to humans and agents.
+- `hum` curates all three layers and decides how they are exposed to humans and agents.
 
 ## `sldb` owns
 
@@ -61,7 +61,7 @@ The split is about responsibility first — storage responsibility for `kgdb`, i
 
 `ontology` uses `kgdb` as its storage and traversal substrate. It never replaces it.
 
-## `wikipu` owns
+## `hum` owns
 
 - curated wiki output
 - `desk/` and `drawers/` operational surfaces
@@ -70,7 +70,7 @@ The split is about responsibility first — storage responsibility for `kgdb`, i
 - the user-facing CLI that curates all layers
 - task management and sldb-backed task documents
 
-`wikipu` answers: what should the operator see, review, and do next?
+`hum` answers: what should the operator see, review, and do next?
 
 ## What should not be mixed anymore
 
@@ -87,16 +87,16 @@ sldb        (no upstream deps in this system)
 kgdb   →   sldb artifacts (stable inputs only)
 ontology →  kgdb  (uses kgdb primitives for storage and traversal)
 ontology →  sldb artifacts (stable document inputs for relation building)
-wikipu  →   sldb
-wikipu  →   kgdb
-wikipu  →   ontology
+hum  →   sldb
+hum  →   kgdb
+hum  →   ontology
 ```
 
 Forbidden:
-- `sldb → kgdb`, `sldb → ontology`, `sldb → wikipu`
+- `sldb → kgdb`, `sldb → ontology`, `sldb → hum`
 - `kgdb → ontology` (db has no knowledge of domain)
-- `kgdb → wikipu`
-- `ontology → wikipu`
+- `kgdb → hum`
+- `ontology → hum`
 
 ## Preferred artifact boundary
 
@@ -112,12 +112,12 @@ Forbidden:
 - query results as `KnowledgeNode` lists
 - raw node/edge data for interpretation
 
-### From `kgdb` to `wikipu`
+### From `kgdb` to `hum`
 
 - graph views
 - query results
 
-### From `ontology` to `wikipu`
+### From `ontology` to `hum`
 
 - reasoning reports
 - energy reports
@@ -125,7 +125,7 @@ Forbidden:
 - audit findings
 - facet orthogonality reports
 
-### From `sldb` to `wikipu`
+### From `sldb` to `hum`
 
 - document retrieval
 - validation status
@@ -138,4 +138,4 @@ The boundary is good when:
 - a document can exist in `sldb` without `kgdb` or `ontology`
 - a graph can be built and queried in `kgdb` without any domain knowledge
 - `ontology` can reason about a graph loaded from `kgdb` without knowing about wiki workflows
-- `wikipu` can curate all three layers without owning their internal persistence or interpretation logic
+- `hum` can curate all three layers without owning their internal persistence or interpretation logic

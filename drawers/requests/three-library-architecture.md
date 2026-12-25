@@ -1,7 +1,7 @@
 ---
 status: open
 priority: p1
-assigned_to: sldb-team + wikipu-team
+assigned_to: sldb-team + hum-team
 created: 2026-04-22
 labels:
   - feature-request
@@ -25,7 +25,7 @@ These concerns should be **separated into three independent libraries**.
 ## Current State
 
 ```
-wikipu
+hum
 ├── src/wiki_compiler/  ← mixed concerns
 │   ├── contracts.py   ← graph edges + facets
 │   ├── energy.py      ← energy audit
@@ -38,7 +38,7 @@ wikipu
 └── sldb             ← external dependency
 ```
 
-**Problem:** Everything is coupled to wikipu. Neither sldb nor the graph layer are independently useful.
+**Problem:** Everything is coupled to hum. Neither sldb nor the graph layer are independently useful.
 
 ## Proposal: Three Libraries
 
@@ -46,7 +46,7 @@ Future-state diagram support lives in `drawers/diagrams/kgdb_target_architecture
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                     wikipu                              │
+│                     hum                              │
 │              (orchestrates both)                          │
 │                                                         │
 │  zones: raw/, desk/, wiki/, drawers/, src/               │
@@ -117,7 +117,7 @@ Future-state diagram support lives in `drawers/diagrams/kgdb_target_architecture
 
 **No dependency:** Can be used standalone with any indexed factual source.
 
-### 3. wikipu — Curator of Both Layers
+### 3. hum — Curator of Both Layers
 
 **What it owns:**
 - `wiki/` (current truth)
@@ -140,7 +140,7 @@ Future-state diagram support lives in `drawers/diagrams/kgdb_target_architecture
 ## Dependency Graph
 
 ```
-wikipu
+hum
 ├── sldb              (required)
 │   └── (no deps)
 │
@@ -151,7 +151,7 @@ sldb        ← independent
 kgdb ← independent
 ```
 
-Neither sldb nor kgdb should depend on wikipu.
+Neither sldb nor kgdb should depend on hum.
 
 ## Interface: Document ↔ Graph
 
@@ -207,7 +207,7 @@ kg context --task "review architecture"
 kg cleanse --dry-run
 ```
 
-### wikipu (orchestrates both)
+### hum (orchestrates both)
 
 ```bash
 wiki-compiler build         # Builds graph from wiki/ + sldb store
@@ -225,10 +225,10 @@ kg context           # Delegates to kgdb
 Extract from `src/wiki_compiler/`:
 - `graph_utils.py` → `kgdb.graph`
 - `owl_reasoner.py` → `kgdb.reasoning`
-- `energy.py` → `kgdb` core + `wikipu` adapter split
-- `context.py` → `kgdb` core + `wikipu` adapter split
+- `energy.py` → `kgdb` core + `hum` adapter split
+- `context.py` → `kgdb` core + `hum` adapter split
 - `cleanser.py` → `kgdb.cleansing`
-- `contracts.py` → `kgdb` graph contracts + `wikipu` schema split
+- `contracts.py` → `kgdb` graph contracts + `hum` schema split
 
 Create: sibling repo/package `kgdb`
 
@@ -237,13 +237,13 @@ Create: sibling repo/package `kgdb`
 Current: `wiki_compiler/contracts/tasks.py`, `wiki_nodes.py` use sldb
 Target: These are the primary sldb use cases
 
-### Phase 3: Refactor wikipu
+### Phase 3: Refactor hum
 
-Current: wikipu embeds both
-Target: wikipu curates sldb + kgdb
+Current: hum embeds both
+Target: hum curates sldb + kgdb
 
 ```python
-# In wikipu/src/wikipu/build.py
+# In hum-core/src/hum-core/build.py
 from sldb import StructuredNLDoc
 from kgdb import Graph, Query, EnergyAudit
 
@@ -274,10 +274,10 @@ def build_knowledge_graph():
 2. Should sldb add **optional `kg_ref` field** to `DocumentEntry`?
 3. What's your stance on cross-library edges?
 
-### For wikipu Team (us)
+### For hum Team (us)
 
 1. Can we extract `kgdb` as a separate repo?
-2. Should `wikipu` remain only the curator/orchestrator of both layers?
+2. Should `hum` remain only the curator/orchestrator of both layers?
 3. License: same as sldb?
 
 ### For Both
@@ -316,9 +316,9 @@ exports:
   - ContextContract # What KG provides
 consumes: []       # KG has no dependencies
 
-# wikipu compose.yaml
+# hum compose.yaml
 kind: project
-name: wikipu
+name: hum
 consumes:
   - DocumentContract  # Requires sldb
   - GraphContract     # Requires KG
@@ -337,7 +337,7 @@ consumes:
 |---|---|
 | "sldb v2.1 depends on nothing" | "sldb exports DocumentContract" |
 | "kgdb v1.0 depends on nothing" | "kgdb exports GraphContract" |
-| "wikipu v3.0 depends on sldb v2.1" | "wikipu consumes DocumentContract + GraphContract" |
+| "hum v3.0 depends on sldb v2.1" | "hum consumes DocumentContract + GraphContract" |
 
 **No "which versions are compatible?"** The contracts define the interface.
 
@@ -348,7 +348,7 @@ consumes:
 | Alternative | Pros | Cons |
 |---|---|---|
 | Keep coupled (current) | Simpler now | Harder to evolve |
-| Two libraries (sldb+kg) | Simpler | Still coupled to wikipu |
+| Two libraries (sldb+kg) | Simpler | Still coupled to hum |
 | **This proposal (three)** | Full modularity | More repos to maintain |
 | One library (merged) | One repo | Loss of focus |
 
@@ -356,6 +356,6 @@ We believe **three libraries + rp contracts** is the right balance.
 
 ---
 
-Submitted by: wikipu team
+Submitted by: hum team
 Date: 2026-04-22
-Affected repos: sldb, wikipu, (new: kgdb)
+Affected repos: sldb, hum, (new: kgdb)

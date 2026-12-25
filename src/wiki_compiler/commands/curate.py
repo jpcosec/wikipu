@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from ..curate import promote_draft, score_drafts
+from wiki_compiler.curate import promote_draft, score_drafts
 
 
 def handle_curate(args: argparse.Namespace) -> None:

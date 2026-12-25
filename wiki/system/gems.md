@@ -71,9 +71,9 @@ cd src/looting/gems
 ./gems.sh -t CodeReview "function foo() { return x + y; }"
 ```
 
-## Integration with Wikipu
+## Integration with Hum
 
-Gems can enhance wikipu workflows:
+Gems can enhance hum workflows:
 
 - **Quick code review**: `./gems-linux.sh -t CodeReview "$(cat file.c)"`
 - **Text improvement**: `./gems-linux.sh -t TextReviser "draft text"`

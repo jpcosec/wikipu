@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from ..perception import build_status_report
+from agent.perception import build_status_report
 
 
 def handle_status(args: argparse.Namespace) -> None:

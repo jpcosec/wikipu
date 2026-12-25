@@ -67,7 +67,7 @@ def init_repository():
 
 
 def bootstrap_repository(project_root: Path, project_name: str):
-    """Creates the full directory structure and seed files for a new Wikipu project."""
+    """Creates the full directory structure and seed files for a new Hum project."""
     directories = [
         "raw",
         "wiki/adrs",
@@ -122,11 +122,11 @@ def bootstrap_repository(project_root: Path, project_name: str):
             encoding="utf-8",
         )
 
-    print(f"[✅] Wikipu ecosystem bootstrapped for '{project_name}'.")
+    print(f"[✅] Hum ecosystem bootstrapped for '{project_name}'.")
 
 
 def upgrade_repository(project_root: Path):
-    """Upgrades an existing Wikipu repository to the latest structure and markers."""
+    """Upgrades an existing Hum repository to the latest structure and markers."""
     # Ensure manifests and desk exist (new in 1.1.0)
     directories = [
         "manifests",
@@ -149,4 +149,4 @@ def upgrade_repository(project_root: Path):
         )
         print("[INFO] Created missing desk/Gates.md")
 
-    print("[✅] Wikipu ecosystem upgraded to latest version.")
+    print("[✅] Hum ecosystem upgraded to latest version.")

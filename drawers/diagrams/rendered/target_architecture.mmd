@@ -26,11 +26,11 @@ graph TD
     CleansingLayer["cleansing/ — domain structural rules"]
     DomainContracts["contracts/ — facets, energy, wiki_nodes, proposals"]
     OntologyMain["main.py — ontology CLI"]
-    Wikipu["wikipu"]
-    Wikipu --> CuratorCLI
-    Wikipu --> Adapters
-    Wikipu --> WorkspaceZones
-    Wikipu --> CurationFlows
+    Hum["hum"]
+    Hum --> CuratorCLI
+    Hum --> Adapters
+    Hum --> WorkspaceZones
+    Hum --> CurationFlows
     CuratorCLI["wiki-compiler CLI + commands/"]
     Adapters["adapters/ — kgdb + ontology + sldb"]
     WorkspaceZones["wiki/ + desk/ + drawers/ + raw/ + src/"]
@@ -43,9 +43,9 @@ graph TD
     WikiOut["curated wiki view"]
     AuditOut["audit + context bundles"]
     EnergyOut["energy + cleansing reports"]
-    Wikipu -->|consumes documents and index| SLDB
-    Wikipu -->|consumes graph storage and query| KGDB
-    Wikipu -->|consumes domain services| Ontology
+    Hum -->|consumes documents and index| SLDB
+    Hum -->|consumes graph storage and query| KGDB
+    Hum -->|consumes domain services| Ontology
     Ontology -->|uses storage substrate| KGDB
     SLDB -->|stable doc inputs| KGDB
     SLDB -->|stable doc inputs| Ontology
@@ -58,4 +58,4 @@ graph TD
     CurationFlows -->|graph and domain ops| Adapters
     Ontology -->|energy + cleansing| EnergyOut
     KGDB -->|query results| AuditOut
-    Wikipu -->|curated wiki| WikiOut
+    Hum -->|curated wiki| WikiOut

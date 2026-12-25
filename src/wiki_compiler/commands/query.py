@@ -7,8 +7,8 @@ import argparse
 import json
 from pathlib import Path
 
-from ..adapters import StructuredQuery, execute_query, get_world, load_graph
-from ..query_server import query_main
+from wiki_compiler.adapters import StructuredQuery, execute_query, get_world, load_graph
+from kgdb.query.server import query_main
 
 
 def handle_query(args: argparse.Namespace) -> None:

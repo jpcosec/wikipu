@@ -12,7 +12,7 @@ compliance:
   failing_standards: []
 ---
 
-Architectural Decision Records (ADRs) for the Wikipu repository. This domain tracks the history of significant design choices, their context, rationale, and consequences over time. Each ADR records a stable state of the system's architecture at the moment the decision was made.
+Architectural Decision Records (ADRs) for the Hum repository. This domain tracks the history of significant design choices, their context, rationale, and consequences over time. Each ADR records a stable state of the system's architecture at the moment the decision was made.
 
 | ADR | Title | Status |
 |---|---|---|

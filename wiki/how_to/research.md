@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-Researching in Wikipu means ingesting external sources — papers, documentation, analogous systems, session transcripts — into `raw/` as immutable seed material, then processing them through the pipeline to extract and promote knowledge into `wiki/`. The `raw/` directory is the only zone where external content enters the system.
+Researching in Hum means ingesting external sources — papers, documentation, analogous systems, session transcripts — into `raw/` as immutable seed material, then processing them through the pipeline to extract and promote knowledge into `wiki/`. The `raw/` directory is the only zone where external content enters the system.
 
 # How to Research
 
-Researching in Wikipu means ingesting external sources — papers, documentation, analogous systems, session transcripts — into `raw/` as immutable seed material, then processing them through the pipeline to extract and promote knowledge into `wiki/`. The `raw/` directory is the only zone where external content enters the system. Agents read from it; neither agents nor humans write agent output back into it. The pipeline converts raw ore into structured, typed, graph-linked wiki nodes.
+Researching in Hum means ingesting external sources — papers, documentation, analogous systems, session transcripts — into `raw/` as immutable seed material, then processing them through the pipeline to extract and promote knowledge into `wiki/`. The `raw/` directory is the only zone where external content enters the system. Agents read from it; neither agents nor humans write agent output back into it. The pipeline converts raw ore into structured, typed, graph-linked wiki nodes.
 
 ## Prerequisites
 

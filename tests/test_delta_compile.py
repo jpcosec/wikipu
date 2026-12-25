@@ -1,14 +1,14 @@
 from __future__ import annotations
 import json
 from pathlib import Path
-from wiki_compiler.ingest import ingest_raw_sources
+from sldb.core.ingest.engine import ingest_raw_sources
 from wiki_compiler.builder import build_wiki, parse_markdown_node
 from wiki_compiler.drafts import (
     detect_stale_nodes,
     write_stale_drafts,
     promote_draft_node,
 )
-from wiki_compiler.manifest import add_to_manifest
+from sldb.core.ingest.manifest import add_to_manifest
 
 
 def test_delta_compile_workflow(tmp_path: Path):
@@ -25,7 +25,7 @@ def test_delta_compile_workflow(tmp_path: Path):
     wiki_dir = tmp_path / "wiki"
     drafts_dir = tmp_path / "desk/drafts"
     written = ingest_raw_sources(
-        raw_dir, drafts_dir, project_root=tmp_path, manifest_path=manifest_path
+        raw_dir, drafts_dir, root=tmp_path, m_path=manifest_path
     )
 
     # Promote to live

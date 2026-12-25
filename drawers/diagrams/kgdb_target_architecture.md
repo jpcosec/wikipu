@@ -4,17 +4,17 @@ priority: p1
 superseded_by: drawers/diagrams/target_architecture.md
 depends_on:
   - drawers/requests/three-library-architecture.md
-  - drawers/requests/extract-kgdb-from-wikipu.md
+  - drawers/requests/extract-kgdb-from-hum.md
 created: 2026-04-23
 updated: 2026-04-23
 assigned_to: self
 ---
 
-> **Superseded.** This diagram only showed kgdb without the ontology layer. See `drawers/diagrams/target_architecture.md` for the current target architecture (kgdb + ontology + wikipu).
+> **Superseded.** This diagram only showed kgdb without the ontology layer. See `drawers/diagrams/target_architecture.md` for the current target architecture (kgdb + ontology + hum).
 
 # kgdb Target Architecture Diagram
 
-This deferred diagram shows the intended future split where `wikipu` curates two external layers: `sldb` for document facts and indexing, and `kgdb` for horizontal relations and semantic interpretation.
+This deferred diagram shows the intended future split where `hum` curates two external layers: `sldb` for document facts and indexing, and `kgdb` for horizontal relations and semantic interpretation.
 
 ## Context
 
@@ -30,10 +30,10 @@ This is not current truth. It is a target-state architecture aid for the `kgdb` 
 
 ```mermaid
 graph TD
-    Wikipu["wikipu"]
-    Wikipu --> CuratorCLI
-    Wikipu --> WorkspaceZones
-    Wikipu --> CurationFlows
+    Hum["hum"]
+    Hum --> CuratorCLI
+    Hum --> WorkspaceZones
+    Hum --> CurationFlows
     CuratorCLI["wiki-compiler CLI"]
     WorkspaceZones["wiki/ + desk/ + drawers/ + raw/ + src/"]
     CurationFlows["curation and orchestration"]
@@ -63,8 +63,8 @@ graph TD
     WikiProjection["curated wiki view"]
     AuditContext["audit + context + energy"]
     FutureActions["gates + tasks + proposals"]
-    Wikipu -->|consumes| SLDB
-    Wikipu -->|consumes| KGDB
+    Hum -->|consumes| SLDB
+    Hum -->|consumes| KGDB
     SLDB -->|provides facts| Interfaces
     KGDB -->|provides relations and semantics| Interfaces
     Interfaces -->|curated presentation| Outputs
@@ -72,7 +72,7 @@ graph TD
 
 ## What this target makes explicit
 
-- `wikipu` is the curator, not the owner of document indexing or relation semantics
+- `hum` is the curator, not the owner of document indexing or relation semantics
 - `sldb` owns facts, document structure, and indexing
 - `kgdb` owns horizontal relations, semantic interpretation, and graph-native outputs
 - the future split depends on stable interfaces between the three systems

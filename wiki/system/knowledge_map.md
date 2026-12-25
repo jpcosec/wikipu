@@ -10,11 +10,11 @@ compliance:
   failing_standards: []
 ---
 
-# Wikipu Knowledge Map
+# Hum Knowledge Map
 
 ```mermaid
 mindmap
-  root((Wikipu))
+  root((Hum))
     Concepts
       autopoiesis
       topology

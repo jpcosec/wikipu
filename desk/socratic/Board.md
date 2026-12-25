@@ -1,6 +1,6 @@
 # Socratic Interrogation: First-Class Concept of "Contradiction"
 
-**Input Artifact:** Proposal to define "Contradiction" as a first-class concept within the Wikipu topology, beyond its current use in Socratic methodology, to enable its direct measurement and resolution.
+**Input Artifact:** Proposal to define "Contradiction" as a first-class concept within the Hum topology, beyond its current use in Socratic methodology, to enable its direct measurement and resolution.
 
 ## Open Questions
 

@@ -20,8 +20,8 @@ from wiki_compiler.contracts import (
     SystemIdentity,
 )
 from kgdb.graph import add_knowledge_node
-from wiki_compiler.query_server import serve_structured_queries
-from wiki_compiler.validator import submit_topology_proposal
+from kgdb.query.server import serve_structured_queries
+from ontology.validation.engine import submit_topology_proposal
 
 
 # --- Helpers ---

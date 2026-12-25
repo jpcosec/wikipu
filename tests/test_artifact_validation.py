@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from wiki_compiler.artifact_validation import validate_wiki_artifact
+from ontology.validation.artifacts import validate_wiki_artifact
 
 
 def write(path: Path, content: str) -> Path:

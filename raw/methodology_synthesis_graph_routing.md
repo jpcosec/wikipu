@@ -10,7 +10,7 @@ Reality is not always a matrix. It is closer to a graph:
 
 Forcing graph-shaped knowledge into a matrix produces gaps (cross-cutting items with no home) and distortions (items assigned to the nearest cell rather than their true location).
 
-## The implication for wikipu
+## The implication for hum
 
 The Librarian agent should not navigate by coordinates. It should navigate by graph traversal and facet queries. The infrastructure already exists:
 

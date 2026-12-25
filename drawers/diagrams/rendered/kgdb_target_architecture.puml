@@ -36,7 +36,7 @@ skinparam package<<database>> BackgroundColor #DCEFD8
 skinparam package<<database>> BorderColor #5A9B5A
 skinparam package<<database>> FontColor #1F4F1F
 
-package "wikipu" as Wikipu <<core>> {
+package "hum" as Hum <<core>> {
   component "wiki-compiler CLI" as CuratorCLI <<core>>
   rectangle "wiki/ + desk/ + drawers/ + raw/ + src/" as WorkspaceZones <<boundary>>
   component "curation and orchestration" as CurationFlows <<core>>
@@ -61,8 +61,8 @@ package "operator outputs" as Outputs <<boundary>> {
   rectangle "gates + tasks + proposals" as FutureActions <<boundary>>
 }
 
-Wikipu --> SLDB : documents and index
-Wikipu --> KGDB : relations and semantics
+Hum --> SLDB : documents and index
+Hum --> KGDB : relations and semantics
 SLDB --> Interfaces : indexed facts
 KGDB --> Interfaces : graph and semantic views
 Interfaces --> Outputs : curated presentation

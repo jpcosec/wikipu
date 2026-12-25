@@ -34,7 +34,7 @@ NODE_TYPE_QUESTION = {
 def handle_scaffold(args: argparse.Namespace) -> None:
     """Execute the scaffold command for wiki nodes."""
     if args.type == "module":
-        from ..scaffolder import generate_scaffolding
+        from wiki_compiler.scaffolder import generate_scaffolding
 
         generate_scaffolding(Path(args.module), args.intent)
         print(f"[OK] Scaffolding successfully created in {args.module}")

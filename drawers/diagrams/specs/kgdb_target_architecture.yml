@@ -1,5 +1,5 @@
-id: wikipu.kgdb_target_architecture
-title: Wikipu Target Architecture With kgdb Isolation
+id: hum.kgdb_target_architecture
+title: Hum Target Architecture With kgdb Isolation
 type: component
 version: "0.1"
 style:
@@ -22,8 +22,8 @@ style:
 
 data:
   nodes:
-    Wikipu:
-      label: wikipu
+    Hum:
+      label: hum
       kind: core
       contains:
         - CuratorCLI
@@ -118,12 +118,12 @@ data:
       kind: boundary
 
   edges:
-    - from: Wikipu
+    - from: Hum
       to: SLDB
       relation: consumes
       label: documents and index
 
-    - from: Wikipu
+    - from: Hum
       to: KGDB
       relation: consumes
       label: relations and semantics

@@ -73,13 +73,13 @@ Federation: Link external stores with `sldb store add <path>` to pull models fro
 Set `PYTHONPATH` to the root of the repo containing the models:
 
 ```bash
-PYTHONPATH=/path/to/wikipu sldb validate myapp.docs:RecipeDoc --input recipe.md
+PYTHONPATH=/path/to/hum sldb validate myapp.docs:RecipeDoc --input recipe.md
 ```
 
 Or pass `--pythonpath` explicitly:
 
 ```bash
-sldb validate myapp.docs:RecipeDoc --input recipe.md --pythonpath /path/to/wikipu
+sldb validate myapp.docs:RecipeDoc --input recipe.md --pythonpath /path/to/hum
 ```
 
 ## Example Bundle

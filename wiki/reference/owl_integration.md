@@ -12,7 +12,7 @@ compliance:
 
 # OWL Integration Reference
 
-This document explains how the OWL integration works in wikipu, with practical examples.
+This document explains how the OWL integration works in hum, with practical examples.
 
 ## Abstract
 
@@ -65,12 +65,12 @@ The OWL integration uses a dual-library approach:
 - **rdflib** for extraction, export, and querying (flexible, simple API)
 - **owlready2** for reasoning (HermiT/Pellet reasoners)
 
-The wiki graph is exported to an OWL file (`wikipu.owl`) which is gitignored (derived artifact).
+The wiki graph is exported to an OWL file (`hum.owl`) which is gitignored (derived artifact).
 
 ## Architecture
 
 ```
-wiki/*.md  →  markdown_to_rdf()  →  rdflib Graph  →  wikipu.owl
+wiki/*.md  →  markdown_to_rdf()  →  rdflib Graph  →  hum.owl
                                            ↓
                                      SPARQL queries
                                            ↓
@@ -97,12 +97,12 @@ wiki/*.md  →  markdown_to_rdf()  →  rdflib Graph  →  wikipu.owl
 wiki-compiler build --owl
 ```
 
-Extracts all wiki nodes to RDF and saves `wikipu.owl`.
+Extracts all wiki nodes to RDF and saves `hum.owl`.
 
 **Output:**
 ```
 [OK] Graph saved to knowledge_graph.json
-[OK] OWL ontology saved to wikipu.owl
+[OK] OWL ontology saved to hum.owl
 ```
 
 ### Query with SPARQL
@@ -115,8 +115,8 @@ wiki-compiler query --owl "SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 10"
 ```json
 {
   "results": [
-    ["https://wikipu.ai/ontology/energy", "https://wikipu.ai/ontology/status", "implemented"],
-    ["https://wikipu.ai/ontology/autopoiesis", "https://wikipu.ai/ontology/node_type", "concept"]
+    ["https://hum.ai/ontology/energy", "https://hum.ai/ontology/status", "implemented"],
+    ["https://hum.ai/ontology/autopoiesis", "https://hum.ai/ontology/node_type", "concept"]
   ],
   "count": 2
 }
@@ -149,17 +149,17 @@ Checks for conflicts between Markdown edges and OWL triples.
 
 ### Find all concepts
 ```bash
-wiki-compiler query --owl "SELECT ?s WHERE { ?s <https://wikipu.ai/ontology/node_type> 'concept' }"
+wiki-compiler query --owl "SELECT ?s WHERE { ?s <https://hum.ai/ontology/node_type> 'concept' }"
 ```
 
 ### Find all implemented nodes
 ```bash
-wiki-compiler query --owl "SELECT ?s WHERE { ?s <https://wikipu.ai/ontology/status> 'implemented' }"
+wiki-compiler query --owl "SELECT ?s WHERE { ?s <https://hum.ai/ontology/status> 'implemented' }"
 ```
 
 ### Find references to a node
 ```bash
-wiki-compiler query --owl "SELECT ?s WHERE { ?s <https://wikipu.ai/ontology/references> 'energy' }"
+wiki-compiler query --owl "SELECT ?s WHERE { ?s <https://hum.ai/ontology/references> 'energy' }"
 ```
 
 ### Count all triples
@@ -185,10 +185,10 @@ compliance:
 
 Becomes:
 ```rdf
-<wikipu:energy> a wikipu:KnowledgeNode .
-<wikipu:energy> wikipu:node_id "doc:wiki/concepts/energy.md" .
-<wikipu:energy> wikipu:node_type "concept" .
-<wikipu:energy> wikipu:status "implemented" .
+<hum:energy> a hum:KnowledgeNode .
+<hum:energy> hum:node_id "doc:wiki/concepts/energy.md" .
+<hum:energy> hum:node_type "concept" .
+<hum:energy> hum:status "implemented" .
 ```
 
 ### Wiki-links → References
@@ -199,8 +199,8 @@ See [[autopoiesis]] and [[topology]] for details.
 
 Becomes:
 ```rdf
-<wikipu:energy> wikipu:references "autopoiesis" .
-<wikipu:energy> wikipu:references "topology" .
+<hum:energy> hum:references "autopoiesis" .
+<hum:energy> hum:references "topology" .
 ```
 
 ## Programmatic Usage
@@ -231,7 +231,7 @@ graph = get_world()
 results = graph.query("""
     SELECT ?node ?type
     WHERE {
-        ?node <https://wikipu.ai/ontology/node_type> ?type .
+        ?node <https://hum.ai/ontology/node_type> ?type .
     }
     LIMIT 20
 """)
@@ -282,9 +282,9 @@ Nodes are named by file stem:
 
 | File | Node URI |
 |------|---------|
-| `wiki/Index.md` | `wikipu:Index` |
-| `wiki/concepts/energy.md` | `wikipu:concepts_energy` |
-| `wiki/selfDocs/WhoAmI.md` | `wikipu:selfDocs_WhoAmI` |
+| `wiki/Index.md` | `hum:Index` |
+| `wiki/concepts/energy.md` | `hum:concepts_energy` |
+| `wiki/selfDocs/WhoAmI.md` | `hum:selfDocs_WhoAmI` |
 
 Special characters (slashes, spaces) are replaced with underscores.
 
@@ -292,10 +292,10 @@ Special characters (slashes, spaces) are replaced with underscores.
 
 | Property | Description | Example |
 |----------|-------------|---------|
-| `wikipu:node_id` | Canonical node ID | `"doc:wiki/concepts/energy.md"` |
-| `wikipu:node_type` | Node type | `"concept"`, `"reference"`, `"selfDoc"` |
-| `wikipu:status` | Compliance status | `"implemented"`, `"planned"` |
-| `wikipu:references` | Wiki-links | `"autopoiesis"`, `"topology"` |
+| `hum:node_id` | Canonical node ID | `"doc:wiki/concepts/energy.md"` |
+| `hum:node_type` | Node type | `"concept"`, `"reference"`, `"selfDoc"` |
+| `hum:status` | Compliance status | `"implemented"`, `"planned"` |
+| `hum:references` | Wiki-links | `"autopoiesis"`, `"topology"` |
 
 ## Validation
 
@@ -336,7 +336,7 @@ HermiT requires Java runtime:
 java -version  # Must be installed
 ```
 
-### Empty wikipu.owl
+### Empty hum.owl
 Ensure frontmatter has proper YAML:
 ```yaml
 ---
@@ -348,7 +348,7 @@ identity:
 
 ## Files
 
-- **Derived:** `wikipu.owl` (gitignored, regenerated on build)
+- **Derived:** `hum.owl` (gitignored, regenerated on build)
 - **Source:** `wiki/*.md` (authoritative)
 - **Config:** `pyproject.toml` (dependencies)
 

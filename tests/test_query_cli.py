@@ -16,7 +16,7 @@ from wiki_compiler.contracts import (
     SystemIdentity,
 )
 from kgdb.graph import add_knowledge_node
-from wiki_compiler.query_server import query_main
+from kgdb.query.server import query_main
 
 
 # --- Helpers ---

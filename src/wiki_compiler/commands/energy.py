@@ -6,8 +6,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ..adapters import OwlReasoner, load_graph, run_energy_audit
-from ..energy import DRIFT_PENALTY_WEIGHT
+from wiki_compiler.adapters import OwlReasoner, load_graph, run_energy_audit
+from energy.monitor import DRIFT_PENALTY_WEIGHT
 
 
 def handle_energy(args: argparse.Namespace) -> None:

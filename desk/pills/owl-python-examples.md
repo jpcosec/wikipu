@@ -40,7 +40,7 @@ def extract_wikilinks(content: str) -> list[str]:
 ```python
 from owlready2 import *
 
-onto = get_ontology("http://wikipu.org/ontology/")
+onto = get_ontology("http://hum.org/ontology/")
 
 with onto:
     class Knowledge(Thing):
@@ -127,7 +127,7 @@ import subprocess
 def commit_quadstore():
     """Commit quadstore changes per OP-9."""
     subprocess.run([
-        "git", "add", "wikipu.sqlite3"
+        "git", "add", "hum.sqlite3"
     ])
     subprocess.run([
         "git", "commit", "-m", 

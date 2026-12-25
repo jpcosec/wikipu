@@ -22,7 +22,7 @@ Integrates OWL 2.0 ontology reasoning via Owlready2 to enable automatic inferenc
 
 ## Context
 
-Knowledge in wikipu is currently declared via YAML frontmatter with typed edges:
+Knowledge in hum is currently declared via YAML frontmatter with typed edges:
 
 ```yaml
 edges:
@@ -49,7 +49,7 @@ Integrate Owlready2 as the knowledge graph engine, replacing YAML frontmatter ed
 
 ### Mapping
 
-| Current Wikipu | OWL Equivalent |
+| Current Hum | OWL Equivalent |
 |----------------|----------------|
 | Markdown + YAML frontmatter | OWL files (RDF/XML or NTriples) |
 | `edges[].target_id` + `relation_type` | RDF triples (Subject, Predicate, Object) |
@@ -63,10 +63,10 @@ Integrate Owlready2 as the knowledge graph engine, replacing YAML frontmatter ed
 from owlready2 import *
 
 # Quadstore replaces wiki/ directory
-default_world.set_backend(filename="wikipu.sqlite3")
+default_world.set_backend(filename="hum.sqlite3")
 
 # Ontology IRI replaces node_id namespace
-onto = default_world.get_ontology("http://wikipu/")
+onto = default_world.get_ontology("http://hum-core/")
 
 # Typed edges become OWL ObjectProperties
 with onto:
@@ -182,14 +182,14 @@ SHACL validates RDF data against structural shapes before acceptance:
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix wikipu: <http://wikipu.org/ontology/> .
+@prefix hum: <http://hum.org/ontology/> .
 
 :KnowledgeNodeShape
     a sh:NodeShape ;
     sh:targetClass owl:NamedIndividual ;
     
     sh:property [
-        sh:path wikipu:node_id ;
+        sh:path hum:node_id ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
@@ -198,20 +198,20 @@ SHACL validates RDF data against structural shapes before acceptance:
     sh:property [
         sh:path rdf:type ;
         sh:in (
-            wikipu:Directory wikipu:File wikipu:CodeConstruct 
-            wikipu:Concept wikipu:ADR wikipu:Index 
-            wikipu:HowTo wikipu:Reference wikipu:FAQ wikipu:SelfDoc
+            hum:Directory hum:File hum:CodeConstruct 
+            hum:Concept hum:ADR hum:Index 
+            hum:HowTo hum:Reference hum:FAQ hum:SelfDoc
         ) ;
     ] ;
     
     sh:property [
-        sh:path wikipu:has_compliance_status ;
-        sh:in ( wikipu:Planned wikipu:Scaffolding wikipu:Mocked 
-                wikipu:Implemented wikipu:Tested wikipu:Exempt ) ;
+        sh:path hum:has_compliance_status ;
+        sh:in ( hum:Planned hum:Scaffolding hum:Mocked 
+                hum:Implemented hum:Tested hum:Exempt ) ;
     ] ;
     
     sh:property [
-        sh:path wikipu:compiled_at ;
+        sh:path hum:compiled_at ;
         sh:datatype xsd:dateTime ;
     ] ;
 .
@@ -334,7 +334,7 @@ The frontmatter is not the only content in wiki nodes. The markdown body has str
 See [[autopoiesis]] and [[facet]].
 
 # OWL equivalent
-:wikipu:energy  :references  :autopoiesis ;
+:hum:energy  :references  :autopoiesis ;
                  :references  :facet .
 ```
 
@@ -342,13 +342,13 @@ See [[autopoiesis]] and [[facet]].
 
 ```turtle
 # ## Definition section
-:wikipu:energy  rdfs:comment  "Energy in Wikipu is the conceptual and structural cost..."@en .
+:hum:energy  rdfs:comment  "Energy in Hum is the conceptual and structural cost..."@en .
 
 # ## Examples section
-:wikipu:energy  :hasExample  "Energy Score Heuristic: Energy = (New Nodes * 10)..." .
+:hum:energy  :hasExample  "Energy Score Heuristic: Energy = (New Nodes * 10)..." .
 
 # ## Related Concepts section
-:wikipu:energy  rdfs:seeAlso  :facet , :topology .
+:hum:energy  rdfs:seeAlso  :facet , :topology .
 ```
 
 ### Tables → Enumerated Classes or Restrictions
@@ -359,10 +359,10 @@ See [[autopoiesis]] and [[facet]].
 # | Wiki        | the what | What does the system currently know? |
 
 # OWL equivalent:
-:wikipu:FiveElements  a           owl:Class ;
+:hum:FiveElements  a           owl:Class ;
                       owl:oneOf  ( :Autopoiesis :Wiki :KnowledgeGraph :Git :CLI ) .
 
-:wikipu:Autopoiesis  a             :FiveElements ;
+:hum:Autopoiesis  a             :FiveElements ;
                      :serves_as    "the how" ;
                      :answers      "How does the system maintain itself?".
 ```
@@ -400,7 +400,7 @@ ID1_Enforcement(?p) :-
 # Energy = (New Nodes * 10) + (New Edges * 2) + (Violations * 100)
 # Stored as annotation (complex math not natively OWL)
 
-:wikipu:energy_formula  :energy_equation  
+:hum:energy_formula  :energy_equation  
     "Energy = (New Nodes * 10) + (New Edges * 2) + (Orthogonality Violations * 100)" ;
     :threshold           50 ;
     :meaning             "score > 50 suggests rejection or refactoring" .
@@ -412,11 +412,11 @@ WK-4 defines body structures per node_type:
 
 ```turtle
 # concept structure: Abstract → Definition → Examples → Related
-:wikipu:Concept  a           owl:Class ;
+:hum:Concept  a           owl:Class ;
                  :hasSection :Definition , :Examples , :RelatedConcepts .
 
 # adr structure: Abstract → Context → Decision → Rationale → Consequences
-:wikipu:ADR  a           owl:Class ;
+:hum:ADR  a           owl:Class ;
              rdfs:subClassOf :Document ;
              :hasSection :Context , :Decision , :Rationale , :Consequences .
 ```

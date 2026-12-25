@@ -18,11 +18,11 @@ compliance:
   failing_standards: []
 ---
 
-This diagram shows the current architecture of Wikipu before the planned `kgdb` isolation. It treats today's system as one integrated stack: workspace zones feed `wiki-compiler`, `wiki-compiler` builds and queries the graph, and the graph then supports audit, routing, and curation.
+This diagram shows the current architecture of Hum before the planned `kgdb` isolation. It treats today's system as one integrated stack: workspace zones feed `wiki-compiler`, `wiki-compiler` builds and queries the graph, and the graph then supports audit, routing, and curation.
 
 ## Signature or Schema
 
-Wikipu is currently built as a single repository where the workspace model, CLI orchestration, graph contracts, graph persistence, reasoning helpers, and operational workflows all live under one roof. The CLI entrypoint delegates into command handlers, the build pipeline compiles wiki and source inputs into `knowledge_graph.json`, and the resulting graph supports query, context, energy, audit, and autopoietic workflows.
+Hum is currently built as a single repository where the workspace model, CLI orchestration, graph contracts, graph persistence, reasoning helpers, and operational workflows all live under one roof. The CLI entrypoint delegates into command handlers, the build pipeline compiles wiki and source inputs into `knowledge_graph.json`, and the resulting graph supports query, context, energy, audit, and autopoietic workflows.
 
 ### Diagram
 

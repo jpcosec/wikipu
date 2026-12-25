@@ -15,7 +15,7 @@ lifecycle: current
 | Pydantic | OWL |
 |----------|-----|
 | `KnowledgeNode` | `owl:NamedIndividual` |
-| `SystemIdentity.node_id` | `wikipu:node_id` (annotation) |
+| `SystemIdentity.node_id` | `hum:node_id` (annotation) |
 | `SystemIdentity.node_type` | `rdf:type` |
 | `Edge.target_id` | Object property value |
 | `Edge.relation_type` | `owl:ObjectProperty` |
@@ -25,26 +25,26 @@ lifecycle: current
 | Facet | OWL Property |
 |-------|-------------|
 | `SemanticFacet.intent` | `rdfs:comment` |
-| `SemanticFacet.raw_docstring` | `wikipu:raw_docstring` |
-| `ComplianceFacet.status` | `wikipu:has_compliance_status` |
-| `ComplianceFacet.failing_standards` | `wikipu:failing_standards` |
-| `ADRFacet.decision_id` | `wikipu:decision_id` |
-| `ADRFacet.status` | `wikipu:has_decision_status` |
-| `GitFacet.blob_sha` | `wikipu:blob_sha` |
-| `GitFacet.status` | `wikipu:has_git_status` |
+| `SemanticFacet.raw_docstring` | `hum:raw_docstring` |
+| `ComplianceFacet.status` | `hum:has_compliance_status` |
+| `ComplianceFacet.failing_standards` | `hum:failing_standards` |
+| `ADRFacet.decision_id` | `hum:decision_id` |
+| `ADRFacet.status` | `hum:has_decision_status` |
+| `GitFacet.blob_sha` | `hum:blob_sha` |
+| `GitFacet.status` | `hum:has_git_status` |
 
 ## Relation Types → ObjectProperties
 
 ```python
 RELATION_TYPES = {
-    "contains":     "wikipu:contains",
-    "depends_on":   "wikipu:dependsOn",
-    "reads_from":   "wikipu:readsFrom",
-    "writes_to":    "wikipu:writesTo",
-    "documents":    "wikipu:documents",
-    "transcludes":  "wikipu:transcludes",
-    "extends":      "wikipu:extends",
-    "implements":   "wikipu:implements",
+    "contains":     "hum:contains",
+    "depends_on":   "hum:dependsOn",
+    "reads_from":   "hum:readsFrom",
+    "writes_to":    "hum:writesTo",
+    "documents":    "hum:documents",
+    "transcludes":  "hum:transcludes",
+    "extends":      "hum:extends",
+    "implements":   "hum:implements",
 }
 ```
 
@@ -52,17 +52,17 @@ RELATION_TYPES = {
 
 ```python
 NODE_TYPES = {
-    "directory":     "wikipu:Directory",
-    "file":          "wikipu:File",
-    "code_construct": "wikipu:CodeConstruct",
-    "doc_standard":  "wikipu:DocStandard",
-    "concept":       "wikipu:Concept",
-    "index":         "wikipu:Index",
-    "how_to":        "wikipu:HowTo",
-    "adr":           "wikipu:ADR",
-    "reference":     "wikipu:Reference",
-    "faq":           "wikipu:FAQ",
-    "selfDoc":       "wikipu:SelfDoc",
+    "directory":     "hum:Directory",
+    "file":          "hum:File",
+    "code_construct": "hum:CodeConstruct",
+    "doc_standard":  "hum:DocStandard",
+    "concept":       "hum:Concept",
+    "index":         "hum:Index",
+    "how_to":        "hum:HowTo",
+    "adr":           "hum:ADR",
+    "reference":     "hum:Reference",
+    "faq":           "hum:FAQ",
+    "selfDoc":       "hum:SelfDoc",
 }
 ```
 
@@ -70,12 +70,12 @@ NODE_TYPES = {
 
 ```python
 COMPLIANCE_STATUS = {
-    "planned":     "wikipu:Planned",
-    "scaffolding": "wikipu:Scaffolding",
-    "mocked":      "wikipu:Mocked",
-    "implemented":  "wikipu:Implemented",
-    "tested":      "wikipu:Tested",
-    "exempt":      "wikipu:Exempt",
+    "planned":     "hum:Planned",
+    "scaffolding": "hum:Scaffolding",
+    "mocked":      "hum:Mocked",
+    "implemented":  "hum:Implemented",
+    "tested":      "hum:Tested",
+    "exempt":      "hum:Exempt",
 }
 ```
 

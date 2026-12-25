@@ -122,7 +122,7 @@ Key conclusions from the paper:
 
 ---
 
-## Application to wikipu
+## Application to hum
 
 The paper's central insight, translated directly: **the wiki compiler is not a tool that produces documentation separate from itself — it is a component of the system it documents.** The compiler, the rules that govern it, the agents that use it, and the knowledge graph it produces are all nodes in the same autopoietic network. The system documents itself, governs itself, and corrects itself.
 
@@ -165,7 +165,7 @@ The system is not fully autopoietic because human approval is required for struc
 
 ### Relation to autoresearch (Karpathy, 2026)
 
-Karpathy's autoresearch pattern extends autopoiesis into directed self-inquiry: the system sets its own research agenda, runs investigations, and integrates findings back into its knowledge base. For wikipu this manifests as: the Socratic Protocol generates questions → questions become investigations → investigations produce raw material → raw material is ingested → graph is enriched → new questions emerge. The cycle of inquiry is self-directing once seeded.
+Karpathy's autoresearch pattern extends autopoiesis into directed self-inquiry: the system sets its own research agenda, runs investigations, and integrates findings back into its knowledge base. For hum this manifests as: the Socratic Protocol generates questions → questions become investigations → investigations produce raw material → raw material is ingested → graph is enriched → new questions emerge. The cycle of inquiry is self-directing once seeded.
 
 ---
 
@@ -181,7 +181,7 @@ The Spanish Wikipedia definition is the most precise:
 
 > "Sistemas que presentan una red de procesos u operaciones (que los definen como tales y los hacen distinguibles de los demás sistemas), y que pueden crear o destruir elementos del mismo sistema, como respuesta a las perturbaciones del medio. Aunque el sistema cambie estructuralmente, dicha red permanece invariante durante toda su existencia, manteniendo la identidad de este."
 
-Mapped to wikipu:
+Mapped to hum:
 
 - **Network of processes (invariant):** `build`, `ingest`, `query`, `cleanse`, `curate`, `scaffold`, the Socratic protocol, the gate loop, trail collect. These define what the system *is*. They do not change as content changes.
 - **Elements (mutable):** wiki nodes, plans, the graph, docs, the CLI modules themselves, the hausordnung. Created and destroyed in response to perturbations.

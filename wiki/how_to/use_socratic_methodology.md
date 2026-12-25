@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-The Socratic method in Wikipu is the pre-design gap finder — the structured interrogation of a plan or proposal before implementation begins. It produces typed questions that expose hidden assumptions, missing constraints, and contradictions with existing nodes, which must be resolved before a plan moves to execution.
+The Socratic method in Hum is the pre-design gap finder — the structured interrogation of a plan or proposal before implementation begins. It produces typed questions that expose hidden assumptions, missing constraints, and contradictions with existing nodes, which must be resolved before a plan moves to execution.
 
 # How to Use the Socratic Methodology
 
-The Socratic method in Wikipu is the pre-design gap finder — the structured interrogation of a plan or proposal before implementation begins. It does not produce answers; it produces typed questions that expose hidden assumptions, missing constraints, contradictions with existing nodes, and undefined edge cases. These questions must be resolved before a plan moves to `desk/tasks/` for execution. Without this step, plans that feel complete often contain contradictions or ownership gaps that only surface as failures mid-implementation.
+The Socratic method in Hum is the pre-design gap finder — the structured interrogation of a plan or proposal before implementation begins. It does not produce answers; it produces typed questions that expose hidden assumptions, missing constraints, contradictions with existing nodes, and undefined edge cases. These questions must be resolved before a plan moves to `desk/tasks/` for execution. Without this step, plans that feel complete often contain contradictions or ownership gaps that only surface as failures mid-implementation.
 
 ## Prerequisites
 

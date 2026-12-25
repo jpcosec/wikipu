@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-Planning in Wikipu means converting a perceived gap or requirement into a discrete, independently completable task file before any code or wiki node is touched. A plan is ephemeral by design — it lives in `desk/tasks/`, is deleted when resolved, and leaves a permanent trace only through the changelog and any resulting ADRs.
+Planning in Hum means converting a perceived gap or requirement into a discrete, independently completable task file before any code or wiki node is touched. A plan is ephemeral by design — it lives in `desk/tasks/`, is deleted when resolved, and leaves a permanent trace only through the changelog and any resulting ADRs.
 
 # How to Plan
 
-Planning in Wikipu means converting a perceived gap or requirement into a discrete, independently completable task file before any code or wiki node is touched. Good plans are atomic, checkable, and traceable to a specific perturbation in the system. The normative rules for task format and lifecycle live in `wiki/standards/tasks_lifecycle.md`; this guide is the operator workflow for applying them.
+Planning in Hum means converting a perceived gap or requirement into a discrete, independently completable task file before any code or wiki node is touched. Good plans are atomic, checkable, and traceable to a specific perturbation in the system. The normative rules for task format and lifecycle live in `wiki/standards/tasks_lifecycle.md`; this guide is the operator workflow for applying them.
 
 ## Prerequisites
 

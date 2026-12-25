@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from wiki_compiler.builder import build_wiki
-from wiki_compiler.perception import build_status_report
+from agent.perception import build_status_report
 
 
 def write(path: Path, content: str) -> Path:

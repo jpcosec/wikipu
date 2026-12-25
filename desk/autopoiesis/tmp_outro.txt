@@ -53,7 +53,7 @@ No se definen dependencias de desarrollo (ej. pytest, mypy) en el pyproject.toml
  docs/standards/00_house_rules.md (Reglas del Ecosistema)
  Sí.
  Sí. Contiene las 12 leyes críticas que acordamos (DRY, Orthogonality, Sanctuary, Scaffolding, Pydantic, etc.). La traducción al inglés mantiene el rigor técnico.
- * La Ley 6 menciona el uso de un decorador @wiki_exempt. Si este decorador no se distribuye dentro del paquete wikipu (ej. from wikipu import wiki_exempt), los desarrolladores no tendrán cómo usarlo en su código fuente, causando falsos positivos en el compilador.
+ * La Ley 6 menciona el uso de un decorador @wiki_exempt. Si este decorador no se distribuye dentro del paquete hum (ej. from hum import wiki_exempt), los desarrolladores no tendrán cómo usarlo en su código fuente, causando falsos positivos en el compilador.
 
 La Ley 7 obliga al uso de docs/domain_glossary.yaml, pero no especifica la estructura obligatoria de ese archivo (ej. llave-valor, o lista con sinónimos).
  * Definir en el paquete el decorador oficial y exportarlo.
@@ -82,7 +82,7 @@ Mover la lógica del "Circuit Breaker" al backend de la herramienta: la tool sub
  * Es el punto ciego crítico actual. Sin el código que lee el AST y el YAML Frontmatter para hidratar NetworkX, el paquete expuesto en pyproject.toml no hace nada.
 
 Si el builder.py se implementa solo leyendo el YAML de los Markdowns (y no haciendo parseo AST del código Python real en src/), el sistema rompe la Ley Fundamental ("Code is the Truth"), ya que dependerá de que los humanos mantengan el YAML actualizado a mano.
- * Asegurar que la implementación de contracts.py se pueda importar externamente (from wikipu.contracts import KnowledgeNode).
+ * Asegurar que la implementación de contracts.py se pueda importar externamente (from hum.contracts import KnowledgeNode).
 
 Implementar los plugins de AST obligatoriamente en el builder para que las aristas (edges) de depends_on se autogeneren leyendo los imports de Python, no solo el YAML de los README.md.
 
@@ -110,7 +110,7 @@ logs/
 .obsidian/workspace-mobile.json
 .obsidian/core-plugins.json
 2. El Decorador Oficial @wiki_exempt
-Ruta: src/wikipu/decorators.py
+Ruta: src/hum-core/decorators.py
 Para que la Ley 6 funcione, los desarrolladores deben poder importar este decorador en su código Python. El compilador AST leerá esto.
 
 Python
@@ -141,7 +141,7 @@ Ruta: docs/domain_glossary.yaml
 Para que la Ley 7 no sea letra muerta, el compilador necesita un esquema determinista para resolver la polisemia.
 
 YAML
-# 📖 Glosario de Dominio (wikipu)
+# 📖 Glosario de Dominio (hum)
 # Formato: 
 # Concepto_Principal:
 #   description: "Definición estricta"
@@ -221,12 +221,12 @@ JSON
   }
 ]
 5. Comando init para el CLI (El "Day-0 Setup")
-Ruta: Añadir a src/wikipu/main.py
+Ruta: Añadir a src/hum-core/main.py
 Para resolver el riesgo de que el proyecto explote al instalarse en un repositorio vacío, hay que agregar este comando al parser.
 
 Python
 # Añade esto en tu main() donde defines los subparsers
-init_parser = subparsers.add_parser("init", help="Inicializa la estructura base de wikipu en un repositorio vacío")
+init_parser = subparsers.add_parser("init", help="Inicializa la estructura base de hum en un repositorio vacío")
 
 # Añade esto en la lógica de ejecución (if args.command == "init":)
 import os
@@ -246,5 +246,5 @@ def init_repository():
         # Crear un .gitkeep para que git trackee las carpetas vacías
         (Path(directory) / ".gitkeep").touch()
     
-    print("[✅] Ecosistema wikipu inicializado. Carpetas base creadas.")
+    print("[✅] Ecosistema hum inicializado. Carpetas base creadas.")
 Con estas 5 piezas pegadas en tu código, has cerrado todos los vectores de fricción y alucinación técnica que detectamos en la revisión profesional.

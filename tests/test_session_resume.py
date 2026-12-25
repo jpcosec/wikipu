@@ -2,7 +2,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import pytest
-from wiki_compiler.coordinator import run_coordinator_cycle
+from workflow.coordinator import run_coordinator_cycle
 from wiki_compiler.builder import build_wiki
 
 def test_session_resume_linkage(tmp_path: Path):

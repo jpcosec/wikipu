@@ -7,8 +7,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from ..adapters import export_wikipu_ontology
-from ..builder import build_wiki
+from wiki_compiler.adapters import export_wikipu_ontology
+from wiki_compiler.builder import build_wiki
 
 
 def handle_build(args: argparse.Namespace) -> None:

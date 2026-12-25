@@ -7,9 +7,9 @@ import argparse
 import json
 from pathlib import Path
 
-from ..adapters import detect_cleansing_candidates
-from ..cleanser import apply_cleansing_proposal
-from ..contracts import CleansingReport
+from wiki_compiler.adapters import detect_cleansing_candidates
+from wiki_compiler.cleanser import apply_cleansing_proposal
+from ontology.contracts.findings import CleansingReport
 
 
 def handle_cleanse(args: argparse.Namespace) -> None:

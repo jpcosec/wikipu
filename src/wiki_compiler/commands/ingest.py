@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from ..ingest import ingest_raw_sources
+from sldb.core.ingest.engine import ingest_raw_sources
 
 
 def handle_ingest(args: argparse.Namespace) -> None:

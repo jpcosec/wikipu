@@ -84,7 +84,7 @@ def enable_realtime_validation(world: Optional[World] = None) -> None:
     if world is None:
         world = get_world()
 
-    ontology = world.get_ontology("https://wikipu.ai/ontology/")
+    ontology = world.get_ontology("https://hum.ai/ontology/")
 
     def validation_observer(ind, prop, old, new):
         violations = validate_node(ind)

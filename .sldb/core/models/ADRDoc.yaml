@@ -1,0 +1,14 @@
+name: ADRDoc
+model_ref: wiki_compiler.contracts.wiki_nodes:ADRDoc
+path: src/wiki_compiler/contracts/wiki_nodes.py
+documents_index: .sldb/core/documents/ADRDoc.yaml
+sections_index: ''
+model_hash: 7bff0499885fe26697b7eaa74e329a01df2f5a67e4b3c2a596a3cef0e32a6328
+roster_hash: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+contract_hash: ''
+documents_count: 0
+version: 1
+canonical: false
+family: null
+semantics: []
+base_models: []

@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-The `wiki-compiler` CLI is the deterministic entry point for all Wikipu operations — for both human developers and integrated AI agents. It exposes commands for initializing repository structure, scaffolding new modules, compiling the knowledge graph, and querying the graph at runtime.
+The `wiki-compiler` CLI is the deterministic entry point for all Hum operations — for both human developers and integrated AI agents. It exposes commands for initializing repository structure, scaffolding new modules, compiling the knowledge graph, and querying the graph at runtime.
 
 # How to Use the CLI
 
-The `wiki-compiler` CLI is the deterministic entry point for all Wikipu operations — for both human developers and integrated AI agents. It exposes commands for initializing repository structure, scaffolding new modules, compiling the knowledge graph, and querying the graph at runtime. Every structural operation in the ecosystem is invoked through this interface rather than performed by hand, ensuring that all changes are traceable, compliant, and reproducible.
+The `wiki-compiler` CLI is the deterministic entry point for all Hum operations — for both human developers and integrated AI agents. It exposes commands for initializing repository structure, scaffolding new modules, compiling the knowledge graph, and querying the graph at runtime. Every structural operation in the ecosystem is invoked through this interface rather than performed by hand, ensuring that all changes are traceable, compliant, and reproducible.
 
 ## Prerequisites
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llm-wiki-compiler"
+name = "hum-compiler"
 version = "1.0.0"
 description = "A Knowledge Graph compiler for LLM-driven development"
 authors = [{name = "Your Name", email = "your@email.com"}]
@@ -13,6 +13,7 @@ dependencies = [
     "kgdb",
     "ontology",
     "sldb",
+    "hum",
     "pydantic>=2.0.0",
     "PyYAML>=6.0",
     "networkx>=3.0",
@@ -33,9 +34,11 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.uv.sources]
-kgdb = { path = "../kgdb", editable = true }
-ontology = { path = "../ontology", editable = true }
-sldb = { path = "../sldb", editable = true }
+hum = { path = "../hum", editable = true }
+kgdb = { path = "../tools/kgdb", editable = true }
+ontology = { path = "../tools/ontology", editable = true }
+sldb = { path = "../tools/sldb", editable = true }
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]

@@ -7,14 +7,14 @@ import pytest
 
 from wiki_compiler.builder import build_wiki
 from wiki_compiler.context import render_context
-from wiki_compiler.query_server import query_graph
-from wiki_compiler.scanner import scan_python_sources
-from wiki_compiler.validator import validate_topology_proposal
+from kgdb.query.server import query_graph
+from ontology.facets.scanner import scan_python_sources
+from ontology.validation.engine import validate_topology_proposal
 
 
 def write(path: Path, content: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content.strip() + "\n", encoding="utf-8")
+    import textwrap; path.write_text(textwrap.dedent(content).strip() + "\n", encoding="utf-8")
     return path
 
 
@@ -61,9 +61,10 @@ def test_scan_python_sources_detects_signatures_exemptions_and_ignore(
         """,
     )
 
-    nodes = scan_python_sources(
-        project_root=project_root, source_roots=[project_root / "src"]
-    )
+    from sldb.core.ingest.scanner import scan_codebase, load_wikiignore_rules
+    from sldb.core.ingest.python_scanner import PythonScanner
+    ignore_rules = load_wikiignore_rules(project_root / ".wikiignore")
+    nodes = scan_codebase(project_root=project_root, source_roots=[project_root / "src"], plugins=[PythonScanner()])
     node_map = {node.identity.node_id: node for node in nodes}
 
     module_node = node_map["file:src/sample.py"]
@@ -423,7 +424,7 @@ def test_build_wiki_infers_documents_edges_from_reference_pages(tmp_path: Path) 
 
 
 def test_ingest_scaffolding_creates_draft_nodes(tmp_path: Path) -> None:
-    from wiki_compiler.ingest import ingest_raw_sources
+    from sldb.core.ingest.engine import ingest_raw_sources
 
     source_dir = tmp_path / "raw"
     dest_dir = tmp_path / "wiki"
@@ -436,7 +437,7 @@ def test_ingest_scaffolding_creates_draft_nodes(tmp_path: Path) -> None:
         """,
     )
 
-    written_files = ingest_raw_sources(source_dir=source_dir, dest_dir=dest_dir)
+    written_files = ingest_raw_sources(src_dir=source_dir, dst_dir=dest_dir)
     draft_text = written_files[0].read_text(encoding="utf-8")
 
     assert written_files
@@ -446,7 +447,7 @@ def test_ingest_scaffolding_creates_draft_nodes(tmp_path: Path) -> None:
 
 
 def test_ingest_mirrors_source_subdirs_and_writes_index(tmp_path: Path) -> None:
-    from wiki_compiler.ingest import ingest_raw_sources
+    from sldb.core.ingest.engine import ingest_raw_sources
 
     source_dir = tmp_path / "raw"
     dest_dir = tmp_path / "desk/drafts"
@@ -459,7 +460,7 @@ def test_ingest_mirrors_source_subdirs_and_writes_index(tmp_path: Path) -> None:
         """,
     )
 
-    written_files = ingest_raw_sources(source_dir=source_dir, dest_dir=dest_dir)
+    written_files = ingest_raw_sources(src_dir=source_dir, dst_dir=dest_dir)
     draft_path = dest_dir / "source_a" / "source_a_notes.md"
     index_path = dest_dir / "source_a" / "INDEX.md"
 

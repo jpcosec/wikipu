@@ -1,7 +1,9 @@
 from __future__ import annotations
 from pathlib import Path
 import pytest
-from wiki_compiler.scanner import scan_codebase, PythonScanner, TypeScriptScanner
+from sldb.core.ingest.scanner import scan_codebase
+from sldb.core.ingest.python_scanner import PythonScanner
+from sldb.core.ingest.typescript_scanner import TypeScriptScanner
 
 def test_scan_codebase_multiple_languages(tmp_path: Path):
     src_dir = tmp_path / "src"

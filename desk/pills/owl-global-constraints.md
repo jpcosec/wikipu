@@ -35,7 +35,7 @@ Every triple added to quadstore must pass SHACL validation.
 Exception: triples added by `sync_reasoner()` (reasoner output).
 
 ### 5. Immutable Ontology IRI
-Base IRI `http://wikipu.org/ontology/` is fixed.
+Base IRI `http://hum.org/ontology/` is fixed.
 Changing it invalidates all existing individuals.
 
 ## Soft Constraints (Should Avoid)

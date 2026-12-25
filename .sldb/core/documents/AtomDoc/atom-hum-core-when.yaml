@@ -1,0 +1,19 @@
+name: atom-hum-core-when
+path: desk/atoms/atom-hum-core-when.md
+source_hash: 81cfca83232092326bfe715bf121b403df6e0cd1aa3a6d51470d124fdf6d1ccf
+content_hash: 21d61c5a1c2bb96a512851a7a32e055cb44df602500d5acd063fc389351e1369
+field_hashes:
+  id: 46d13ce81b64c4e551d7fa1dd2349a85ea01fad541284a5f70f08bf0b4b48bd6
+  title: 651f9e9df9cc87f2516661856e258e615685b9b0ce97fe727c9f3dbe73680e4b
+  five_wh_one_plus: 6d924791a1798656302bd4b9716a494a0c5f7f55ad9ceebf629dfb2317e86078
+  answer: baffc677760c89587f97c6e99e25572437e843f5540cfc949c352fd2ae75fe6d
+  tags: eb69317f9763f619f31f9cbbf68420853950f13097b7516bac23afe8de20ae1c
+  provenance: 14be8f293b49965164935b583d5dbdec1636032436918a3deaf87170e3e688f9
+semantic_tags:
+- kind:mixed
+- project:hum-core
+- representation.markdown
+- source.document.markdown
+- source:legacy-brief
+- type.knowledge.atom
+- workspace.desk.atoms

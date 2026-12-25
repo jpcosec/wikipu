@@ -6,18 +6,18 @@ created: 2026-04-17
 assigned_to: self
 ---
 
-# Reconcile workflow/ with Wikipu Structure
+# Reconcile workflow/ with Hum Structure
 
 ## Problem
 
 Two parallel workflow representations exist:
 
 1. **Generic `workflow/`** — portable template with AGENTS.md, STANDARDS.md, instructions/
-2. **Wikipu `wiki/standards/house_rules.md`** — OP-1 through OP-10, WK rules, NAV rules
+2. **Hum `wiki/standards/house_rules.md`** — OP-1 through OP-10, WK rules, NAV rules
 
 They overlap but use different vocabularies:
 - workflow/: Supervisor, Executor, Pill, Atomization, Board
-- wikipu/: self, wiki-compiler, desk, topology, energy
+- hum-core/: self, wiki-compiler, desk, topology, energy
 
 ## Analysis
 
@@ -27,15 +27,15 @@ They overlap but use different vocabularies:
 - Context pills for rationale
 - One task = one commit traceability
 
-### What wikipu/standards/ does well:
+### What hum-core/standards/ does well:
 - Layered rule organization (ID, MA, NAV, OP, WK, CS)
 - Rule IDs for machine reference (ID-1, OP-6, WK-3)
 - Integration with the 4-zone model
 - Energy-based health measurement
 
 ### What both need:
-- Task tracking → use wikipu's desk/ (already exists)
-- Context pills → use wikipu's structure
+- Task tracking → use hum's desk/ (already exists)
+- Context pills → use hum's structure
 - Agent protocols → model in OWL ontology
 - Commit triggers → already defined
 
@@ -43,9 +43,9 @@ They overlap but use different vocabularies:
 
 ### 1. Deprecate workflow/AGENTS.md and workflow/STANDARDS.md
 
-Move relevant concepts into wikipu's ontology:
+Move relevant concepts into hum's ontology:
 
-| workflow/ Concept | Wikipu Concept |
+| workflow/ Concept | Hum Concept |
 |------------------|----------------|
 | Supervisor role | OWL class `workflow:Supervisor` |
 | Executor role | OWL class `workflow:Executor` |
@@ -69,7 +69,7 @@ context_compiler-instructions.md →  wiki/reference/workflows/context-compiler.
 
 ### 3. Use desk/ for tasks (already correct)
 
-No change needed — desk/tasks/ and desk/tasks/Board.md are wikipu's task surface.
+No change needed — desk/tasks/ and desk/tasks/Board.md are hum's task surface.
 
 ### 4. Model rituals in OWL
 
@@ -77,7 +77,7 @@ Per ADR-004, model rituals as OWL individuals with steps as properties.
 
 ### 5. Keep init_instructions.md as reference
 
-The `init_instructions.md` is useful for bootstrapping NEW projects, not wikipu itself.
+The `init_instructions.md` is useful for bootstrapping NEW projects, not hum itself.
 
 ## Migration Steps
 

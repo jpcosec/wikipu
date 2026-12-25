@@ -54,7 +54,7 @@ package "ontology" as Ontology <<core>> {
   component "contracts/ — facets, energy, wiki_nodes, proposals" as DomainContracts <<core>>
   component "main.py — ontology CLI" as OntologyMain <<core>>
 }
-package "wikipu" as Wikipu <<core>> {
+package "hum" as Hum <<core>> {
   component "wiki-compiler CLI + commands/" as CuratorCLI <<core>>
   component "adapters/ — kgdb + ontology + sldb" as Adapters <<core>>
   rectangle "wiki/ + desk/ + drawers/ + raw/ + src/" as WorkspaceZones <<boundary>>
@@ -67,9 +67,9 @@ package "operator outputs" as Outputs <<boundary>> {
   rectangle "energy + cleansing reports" as EnergyOut <<boundary>>
 }
 
-Wikipu --> SLDB : consumes documents and index
-Wikipu --> KGDB : consumes graph storage and query
-Wikipu --> Ontology : consumes domain services
+Hum --> SLDB : consumes documents and index
+Hum --> KGDB : consumes graph storage and query
+Hum --> Ontology : consumes domain services
 Ontology --> KGDB : uses storage substrate
 SLDB --> KGDB : stable doc inputs
 SLDB --> Ontology : stable doc inputs
@@ -82,5 +82,5 @@ CuratorCLI --> Adapters : all operations
 CurationFlows --> Adapters : graph and domain ops
 Ontology --> EnergyOut : energy + cleansing
 KGDB --> AuditOut : query results
-Wikipu --> WikiOut : curated wiki
+Hum --> WikiOut : curated wiki
 @enduml

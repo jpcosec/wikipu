@@ -24,7 +24,7 @@ Two parallel structures exist:
 
 ## Chosen Approach
 
-**Merge toward wiki/ontology** — wikipu is the canonical structure.
+**Merge toward wiki/ontology** — hum is the canonical structure.
 
 | From workflow/ | Becomes in wiki/ |
 |-----------------|------------------|

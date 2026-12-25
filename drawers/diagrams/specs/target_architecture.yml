@@ -1,5 +1,5 @@
-id: wikipu.target_architecture
-title: Wikipu Target Architecture — kgdb + ontology + wikipu
+id: hum.target_architecture
+title: Hum Target Architecture — kgdb + ontology + hum
 type: component
 version: "0.1"
 style:
@@ -97,8 +97,8 @@ data:
       label: main.py — ontology CLI
       kind: core
 
-    Wikipu:
-      label: wikipu
+    Hum:
+      label: hum
       kind: core
       contains:
         - CuratorCLI
@@ -147,17 +147,17 @@ data:
       kind: boundary
 
   edges:
-    - from: Wikipu
+    - from: Hum
       to: SLDB
       relation: consumes
       label: documents and index
 
-    - from: Wikipu
+    - from: Hum
       to: KGDB
       relation: consumes
       label: graph storage and query
 
-    - from: Wikipu
+    - from: Hum
       to: Ontology
       relation: consumes
       label: domain services
@@ -222,7 +222,7 @@ data:
       relation: produces
       label: query results
 
-    - from: Wikipu
+    - from: Hum
       to: WikiOut
       relation: produces
       label: curated wiki

@@ -2,15 +2,15 @@
 status: open
 priority: p1
 depends_on:
-  - drawers/requests/extract-kgdb-from-wikipu.md
+  - drawers/requests/extract-kgdb-from-hum.md
   - drawers/kgdb-storage-boundary.md
 created: 2026-04-23
 assigned_to: self
 ---
 
-# Target Architecture Diagram — kgdb + ontology + wikipu
+# Target Architecture Diagram — kgdb + ontology + hum
 
-This deferred diagram shows the intended future state where `wikipu` curates three external layers: `sldb` for document facts, `kgdb` for pure graph database operations, and `ontology` for domain knowledge and semantic interpretation.
+This deferred diagram shows the intended future state where `hum` curates three external layers: `sldb` for document facts, `kgdb` for pure graph database operations, and `ontology` for domain knowledge and semantic interpretation.
 
 ## Context
 
@@ -55,11 +55,11 @@ graph TD
     CleansingLayer["cleansing/ — domain structural rules"]
     DomainContracts["contracts/ — facets, energy, wiki_nodes, proposals"]
     OntologyMain["main.py — ontology CLI"]
-    Wikipu["wikipu"]
-    Wikipu --> CuratorCLI
-    Wikipu --> Adapters
-    Wikipu --> WorkspaceZones
-    Wikipu --> CurationFlows
+    Hum["hum"]
+    Hum --> CuratorCLI
+    Hum --> Adapters
+    Hum --> WorkspaceZones
+    Hum --> CurationFlows
     CuratorCLI["wiki-compiler CLI + commands/"]
     Adapters["adapters/ — kgdb + ontology + sldb"]
     WorkspaceZones["wiki/ + desk/ + drawers/ + raw/ + src/"]
@@ -72,9 +72,9 @@ graph TD
     WikiOut["curated wiki view"]
     AuditOut["audit + context bundles"]
     EnergyOut["energy + cleansing reports"]
-    Wikipu -->|consumes documents and index| SLDB
-    Wikipu -->|consumes graph storage and query| KGDB
-    Wikipu -->|consumes domain services| Ontology
+    Hum -->|consumes documents and index| SLDB
+    Hum -->|consumes graph storage and query| KGDB
+    Hum -->|consumes domain services| Ontology
     Ontology -->|uses storage substrate| KGDB
     SLDB -->|stable doc inputs| KGDB
     SLDB -->|stable doc inputs| Ontology
@@ -87,14 +87,14 @@ graph TD
     CurationFlows -->|graph and domain ops| Adapters
     Ontology -->|energy + cleansing| EnergyOut
     KGDB -->|query results| AuditOut
-    Wikipu -->|curated wiki| WikiOut
+    Hum -->|curated wiki| WikiOut
 ```
 
 ## What this target makes explicit
 
 - `kgdb` is a pure database — no OWL, no facet semantics, no domain rules
 - `ontology` is the domain knowledge layer — it uses `kgdb` as its storage substrate, never the other way
-- `Adapters` inside `wikipu` is the only crossing point — `CuratorCLI` and `CurationFlows` never import kgdb or ontology internals directly
+- `Adapters` inside `hum` is the only crossing point — `CuratorCLI` and `CurationFlows` never import kgdb or ontology internals directly
 - `sldb` feeds both `kgdb` and `ontology` through stable document artifact inputs
 - Each of the three new packages has its own CLI (`main.py`)
 

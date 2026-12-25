@@ -3,7 +3,7 @@ import json
 import networkx as nx
 from pathlib import Path
 import pytest
-from wiki_compiler.coordinator import run_coordinator_cycle
+from workflow.coordinator import run_coordinator_cycle
 from wiki_compiler.builder import build_wiki
 from wiki_compiler.contracts import KnowledgeNode, SystemIdentity, SemanticFacet
 from kgdb.graph import add_knowledge_node, save_graph

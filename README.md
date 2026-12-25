@@ -1,12 +1,15 @@
-# 🧠 Wikipu: An LLM-Driven Wiki Ecosystem
+# 🧠 Hum: An LLM-Driven Wiki Ecosystem
 
-Welcome to **Wikipu**. This is not just a CLI tool; it is a self-contained **Seed Repository** and **Development Operating System** designed for human-AI collaboration.
+> ⚠️ **kgdb fue absorbido por sldb el 2026-09-20.** Nada que hacer acá, pero leelo antes de tocar el grafo: [AVISO-kgdb-sldb.md](AVISO-kgdb-sldb.md).
 
-Wikipu allows you to "compile" knowledge from code, documentation, and raw brainstorming into a unified, machine-readable **Knowledge Graph**.
+
+Welcome to **Hum**. This is not just a CLI tool; it is a self-contained **Seed Repository** and **Development Operating System** designed for human-AI collaboration.
+
+Hum allows you to "compile" knowledge from code, documentation, and raw brainstorming into a unified, machine-readable **Knowledge Graph**.
 
 ## 🚀 The 6-Step Workflow
 
-Wikipu is designed to be the starting point for any new or existing project.
+Hum is designed to be the starting point for any new or existing project.
 
 1.  **Download as Seed**: Clone this repository as the foundation for your project.
 2.  **Install**: `pip install -e .` to get the `wiki-compiler` command.
@@ -53,11 +56,11 @@ To keep the ecosystem tidy, we follow a strict temporal and conceptual organizat
 For detailed instructions on architecture, rules, and advanced usage, explore the `wiki/` directory:
 
 *   [Wiki Front Page](wiki/Index.md)
-*   [How it Works](wiki/concepts/how_wikipu_works.md)
+*   [How it Works](wiki/concepts/how_hum_works.md)
 *   [How to Use the CLI](wiki/how_to_use.md)
 *   [How to Add a Component](wiki/how_to_add_component.md)
 *   [House Rules](wiki/standards/house_rules.md)
 *   [Librarian Agent Protocol](agents/librarian/intro.md)
 
 ---
-*Wikipu ensures that code is the truth, documentation is the why, and the wiki is the index.*
+*Hum ensures that code is the truth, documentation is the why, and the wiki is the index.*

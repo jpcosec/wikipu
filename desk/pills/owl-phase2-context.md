@@ -64,14 +64,14 @@ class SyncGate:
 ### Find Node by ID
 ```sparql
 SELECT ?s WHERE {
-    ?s wikipu:node_id "doc:wiki/concepts/energy.md"
+    ?s hum:node_id "doc:wiki/concepts/energy.md"
 }
 ```
 
 ### Find References
 ```sparql
 SELECT ?target WHERE {
-    ?source wikipu:references ?target .
+    ?source hum:references ?target .
     FILTER(CONTAINS(STR(?source), "energy"))
 }
 ```
@@ -79,7 +79,7 @@ SELECT ?target WHERE {
 ### Find by Edge Type
 ```sparql
 SELECT ?target WHERE {
-    ?source wikipu:implements ?target .
+    ?source hum:implements ?target .
 }
 ```
 
@@ -96,7 +96,7 @@ SELECT ?class WHERE {
 ```python
 def run_reasoner():
     """Run HermiT, store inferences separately."""
-    inferences = get_ontology("http://wikipu.org/inferences/")
+    inferences = get_ontology("http://hum.org/inferences/")
     with inferences:
         sync_reasoner()
     return inferences

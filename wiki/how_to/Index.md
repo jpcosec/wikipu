@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-This section contains operational guides for working within the Wikipu ecosystem. Each node addresses one concrete task: how to plan, design, document, research, navigate the graph, use the CLI, apply the Socratic method, or trigger the autopoietic cycle.
+This section contains operational guides for working within the Hum ecosystem. Each node addresses one concrete task: how to plan, design, document, research, navigate the graph, use the CLI, apply the Socratic method, or trigger the autopoietic cycle.
 
 # How-To Index
 
-This section contains operational guides for working within the Wikipu ecosystem. Each node addresses one concrete task — how to plan, design, document, research, navigate the graph, use the CLI, apply the Socratic method, or trigger the autopoietic cycle. Guides follow the `how_to` template: an abstract, prerequisites, numbered steps, and verifiable completion conditions.
+This section contains operational guides for working within the Hum ecosystem. Each node addresses one concrete task — how to plan, design, document, research, navigate the graph, use the CLI, apply the Socratic method, or trigger the autopoietic cycle. Guides follow the `how_to` template: an abstract, prerequisites, numbered steps, and verifiable completion conditions.
 
 | Node | Description |
 |---|---|

@@ -2,7 +2,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 import pytest
-from wiki_compiler.session_storage import save_session_log
+from agent.memory import save_session_log
 from wiki_compiler.contracts import SessionLog, TrailCollection, TrailArtifact
 
 def test_history_command_output(tmp_path: Path):
@@ -22,7 +22,7 @@ def test_history_command_output(tmp_path: Path):
     # 2. Run CLI
     import os
     env = os.environ.copy()
-    env["PYTHONPATH"] = "wikipu/src"
+    env["PYTHONPATH"] = "hum-core/src"
     
     result = subprocess.run(
         ["python3", "-m", "wiki_compiler.main", "history", "--project-root", str(tmp_path)],
@@ -39,7 +39,7 @@ def test_history_command_output(tmp_path: Path):
 def test_history_command_empty(tmp_path: Path):
     import os
     env = os.environ.copy()
-    env["PYTHONPATH"] = "wikipu/src"
+    env["PYTHONPATH"] = "hum-core/src"
     
     result = subprocess.run(
         ["python3", "-m", "wiki_compiler.main", "history", "--project-root", str(tmp_path)],

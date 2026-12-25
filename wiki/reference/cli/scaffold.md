@@ -11,7 +11,7 @@ compliance:
   failing_standards: []
 ---
 
-Creates a new module scaffold that matches Wikipu's expected repository shape. Use it after a design has passed the topology proposal flow and you are ready to create files in `src/`.
+Creates a new module scaffold that matches Hum's expected repository shape. Use it after a design has passed the topology proposal flow and you are ready to create files in `src/`.
 
 ## Signature or Schema
 

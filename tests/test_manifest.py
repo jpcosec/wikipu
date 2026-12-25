@@ -2,7 +2,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 import pytest
-from wiki_compiler.manifest import add_to_manifest, load_manifest, compute_content_hash
+from sldb.core.ingest.manifest import add_to_manifest, load_manifest, compute_content_hash
 
 def test_manifest_adds_and_persists_entry(tmp_path: Path):
     source = tmp_path / "raw/source.txt"

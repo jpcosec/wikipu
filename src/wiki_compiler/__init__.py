@@ -1,4 +1,4 @@
-"""Wikipu Wiki Compiler - Knowledge Graph-driven development ecosystem."""
+"""Hum Wiki Compiler - Knowledge Graph-driven development ecosystem."""
 
 from __future__ import annotations
 

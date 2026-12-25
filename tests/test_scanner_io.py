@@ -1,7 +1,7 @@
 from __future__ import annotations
 import ast
 import pytest
-from wiki_compiler.scanner import infer_io_from_ast
+from ontology.facets.scanner import infer_io_from_ast
 from wiki_compiler.contracts import IOFacet
 
 def test_infer_io_pathlib_read_write():

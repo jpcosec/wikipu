@@ -13,13 +13,13 @@ compliance:
   failing_standards: []
 ---
 
-Legacy methodology material copied from another project was retired so Wikipu could have one canonical standards surface. This ADR records that the repository should keep only repo-specific durable guidance rather than preserving unrelated prior-framework instructions as shadow authority.
+Legacy methodology material copied from another project was retired so Hum could have one canonical standards surface. This ADR records that the repository should keep only repo-specific durable guidance rather than preserving unrelated prior-framework instructions as shadow authority.
 
 # ADR 001: Legacy old_standards material is retired
 
 ## Context
 
-`raw/old_standards/` contained methodology and standards documents copied from an earlier project. They referenced unrelated modules, domain terms, and runtime patterns that do not exist in `wikipu`. Leaving them under `raw/` made their status ambiguous: they looked authoritative, but they were neither integrated into the active documentation set nor explicitly retired.
+`raw/old_standards/` contained methodology and standards documents copied from an earlier project. They referenced unrelated modules, domain terms, and runtime patterns that do not exist in `hum`. Leaving them under `raw/` made their status ambiguous: they looked authoritative, but they were neither integrated into the active documentation set nor explicitly retired.
 
 ## Decision
 
@@ -42,4 +42,4 @@ Relevant surviving ideas are now represented by the current canonical docs inste
 
 - `raw/` again contains only source material with active meaning for this repository.
 - Contributors have one canonical standards surface instead of a shadow archive.
-- If a retired concept proves useful later, it should be reintroduced as a new ADR or durable document written for `wikipu`, not restored from the deleted legacy set.
+- If a retired concept proves useful later, it should be reintroduced as a new ADR or durable document written for `hum`, not restored from the deleted legacy set.

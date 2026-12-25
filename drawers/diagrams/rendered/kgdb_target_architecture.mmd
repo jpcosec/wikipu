@@ -1,8 +1,8 @@
 graph TD
-    Wikipu["wikipu"]
-    Wikipu --> CuratorCLI
-    Wikipu --> WorkspaceZones
-    Wikipu --> CurationFlows
+    Hum["hum"]
+    Hum --> CuratorCLI
+    Hum --> WorkspaceZones
+    Hum --> CurationFlows
     CuratorCLI["wiki-compiler CLI"]
     WorkspaceZones["wiki/ + desk/ + drawers/ + raw/ + src/"]
     CurationFlows["curation and orchestration"]
@@ -32,8 +32,8 @@ graph TD
     WikiProjection["curated wiki view"]
     AuditContext["audit + context + energy"]
     FutureActions["gates + tasks + proposals"]
-    Wikipu -->|documents and index| SLDB
-    Wikipu -->|relations and semantics| KGDB
+    Hum -->|documents and index| SLDB
+    Hum -->|relations and semantics| KGDB
     SLDB -->|indexed facts| Interfaces
     KGDB -->|graph and semantic views| Interfaces
     Interfaces -->|curated presentation| Outputs

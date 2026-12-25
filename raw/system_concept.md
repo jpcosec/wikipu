@@ -1,4 +1,4 @@
-# Wikipu — Conceptual Foundation
+# Hum — Conceptual Foundation
 
 ## The System is a Living Knowledge Ecosystem with Two Layers
 

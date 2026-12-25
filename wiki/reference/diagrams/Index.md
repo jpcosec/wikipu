@@ -15,4 +15,4 @@ This index gathers visual reference pages that show how the current system is wi
 
 | Diagram | Purpose |
 |---|---|
-| `current_system_architecture.md` | Shows how the current Wikipu system is assembled today across zones, CLI, build pipeline, graph core, and outputs |
+| `current_system_architecture.md` | Shows how the current Hum system is assembled today across zones, CLI, build pipeline, graph core, and outputs |

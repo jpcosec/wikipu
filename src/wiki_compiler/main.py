@@ -9,24 +9,24 @@ import json
 import sys
 from pathlib import Path
 
-from .adapters import (
+from wiki_compiler.adapters import (
     DRIFT_PENALTY_WEIGHT,
     build_default_registry,
     load_graph,
     run_energy_audit,
     validate_facet_proposal,
 )
-from .auditor import run_audit
-from .builder import build_wiki
-from .contracts import CleansingReport
-from .perception import build_status_report
-from .query_server import query_main
-from .scaffolder import generate_scaffolding, init_repository
-from .validator import validate_topology_proposal
-from .workflow_guard import guard_workflow
-from .workflow_guard import read_current_branch
-from .workflow_guard import read_git_changes
-from .commands import (
+from energy.monitor import run_energy_audit as run_audit
+from wiki_compiler.builder import build_wiki
+from ontology.contracts.findings import CleansingReport
+from agent.perception import build_status_report
+from kgdb.query.server import query_main
+from wiki_compiler.scaffolder import generate_scaffolding, init_repository
+from ontology.validation.engine import validate_topology_proposal
+from workflow.guard import guard_workflow
+from workflow.guard import read_current_branch
+from workflow.guard import read_git_changes
+from wiki_compiler.commands import (
     build,
     query,
     audit,
@@ -65,7 +65,7 @@ def main() -> None:
             audit.handle_audit(args)
             return
         if args.command == "propose-facet":
-            from .contracts import FacetProposal
+            from ontology.contracts.findings import FacetProposal
 
             proposal_data = json.loads(Path(args.proposal).read_text(encoding="utf-8"))
             proposal = FacetProposal.model_validate(proposal_data)
@@ -100,7 +100,7 @@ def main() -> None:
                 sys.exit(1)
             return
         if args.command == "validate-wiki":
-            from .artifact_validation import (
+            from ontology.validation.artifacts import (
                 validate_wiki_artifact,
                 validate_all_artifacts,
             )
@@ -143,7 +143,7 @@ def main() -> None:
             init_repository()
             return
         if args.command == "bootstrap":
-            from .scaffolder import bootstrap_repository
+            from wiki_compiler.scaffolder import bootstrap_repository
 
             bootstrap_repository(
                 project_root=Path(args.project),
@@ -151,12 +151,12 @@ def main() -> None:
             )
             return
         if args.command == "upgrade":
-            from .scaffolder import upgrade_repository
+            from wiki_compiler.scaffolder import upgrade_repository
 
             upgrade_repository(project_root=Path("."))
             return
         if args.command == "history":
-            from .session_storage import list_sessions
+            from agent.memory import list_sessions
 
             sessions = list_sessions(Path(args.project_root))
             recent = sessions[-args.limit :]
@@ -198,7 +198,7 @@ def main() -> None:
             print("[OK] Workflow discipline checks passed.")
 
             # Then, run the coordinator cycle
-            from .coordinator import run_coordinator_cycle
+            from workflow.coordinator import run_coordinator_cycle
 
             result = run_coordinator_cycle(
                 project_root=Path(args.project_root),
@@ -225,7 +225,7 @@ def main() -> None:
             print("[OK] Workflow discipline checks passed.")
             return
         if args.command == "drafts":
-            from .drafts import (
+            from wiki_compiler.drafts import (
                 detect_stale_nodes,
                 write_stale_drafts,
                 promote_draft_node,
@@ -263,7 +263,7 @@ def main() -> None:
             energy.handle_energy(args)
             return
         if args.command == "task":
-            from .commands.task import handle_task
+            from wiki_compiler.commands.task import handle_task
 
             handle_task(args)
             return
@@ -616,7 +616,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     read_parser.add_argument("file", help="Path to the file to read")
 
-    subparsers.add_parser("init", help="Initialize the base wikipu structure")
+    subparsers.add_parser("init", help="Initialize the base hum structure")
 
     # --- manifest ---
     manifest_parser = subparsers.add_parser(
@@ -664,7 +664,7 @@ def build_parser() -> argparse.ArgumentParser:
     # --- bootstrap ---
     bootstrap_parser = subparsers.add_parser(
         "bootstrap",
-        help="Scaffold a new Wikipu project from scratch.",
+        help="Scaffold a new Hum project from scratch.",
     )
     bootstrap_parser.add_argument(
         "--project", required=True, help="Path to the project root directory."

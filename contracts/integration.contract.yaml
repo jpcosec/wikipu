@@ -1,4 +1,4 @@
-name: wikipu
+name: hum
 version: 1.0.0
 exports:
   - name: workflow_context_bundle
@@ -13,19 +13,19 @@ consumes:
 compatibility:
   requires:
     sldb:
-      url: /home/jp/proyectos/wikipu-ecosystem/sldb
+      url: /home/jp/proyectos/hum-ecosystem/sldb
       branch: main
       version: ">=0.1.0"
     kgdb:
-      url: /home/jp/proyectos/wikipu-ecosystem/kgdb
+      url: /home/jp/proyectos/hum-ecosystem/kgdb
       branch: master
       version: ">=0.1.0"
     ontology:
-      url: /home/jp/proyectos/wikipu-ecosystem/ontology
+      url: /home/jp/proyectos/hum-ecosystem/ontology
       branch: master
       version: ">=0.1.0"
 export_surface:
-  package_name: wikipu
+  package_name: hum
   version: 1.0.0
   commands: {}
   aliases: {}

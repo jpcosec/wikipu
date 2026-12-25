@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-The knowledge graph is the authoritative routing system for the Wikipu ecosystem — not a secondary artifact of the Markdown files but the primary navigation surface for agents and the compliance enforcement mechanism for the system. Every node in `wiki/` compiles to a vertex in the graph, and traversal and facet queries replace sequential file reading for any structural question.
+The knowledge graph is the authoritative routing system for the Hum ecosystem — not a secondary artifact of the Markdown files but the primary navigation surface for agents and the compliance enforcement mechanism for the system. Every node in `wiki/` compiles to a vertex in the graph, and traversal and facet queries replace sequential file reading for any structural question.
 
 # How to Use the Graph
 
-The knowledge graph is the authoritative routing system for the Wikipu ecosystem — it is not a secondary artifact of the Markdown files but the primary navigation surface for agents and the compliance enforcement mechanism for the system. Every node in `wiki/` compiles to a vertex in the graph, and every `edges:` declaration in frontmatter becomes a typed edge. Traversal and facet queries replace sequential file reading for any non-trivial structural question. The full node and edge type vocabulary is defined in `wiki/reference/knowledge_node_facets.md`.
+The knowledge graph is the authoritative routing system for the Hum ecosystem — it is not a secondary artifact of the Markdown files but the primary navigation surface for agents and the compliance enforcement mechanism for the system. Every node in `wiki/` compiles to a vertex in the graph, and every `edges:` declaration in frontmatter becomes a typed edge. Traversal and facet queries replace sequential file reading for any non-trivial structural question. The full node and edge type vocabulary is defined in `wiki/reference/knowledge_node_facets.md`.
 
 ## Prerequisites
 

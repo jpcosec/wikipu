@@ -3,7 +3,7 @@ from __future__ import annotations
 import networkx as nx
 
 from wiki_compiler.contracts import EnergyReport, ZoneContract
-from wiki_compiler.energy import run_energy_audit
+from energy.monitor import run_energy_audit
 
 
 class _AuditReport:
@@ -11,7 +11,7 @@ class _AuditReport:
         self.findings = findings
 
 
-def test_run_energy_audit_uses_wikipu_signals(tmp_path):
+def test_run_energy_audit_uses_hum_signals(tmp_path):
     (tmp_path / "src").mkdir()
     (tmp_path / "wiki").mkdir()
     (tmp_path / "desk").mkdir()

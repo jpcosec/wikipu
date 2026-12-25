@@ -10,7 +10,7 @@ compliance:
   failing_standards: []
 ---
 
-# Wikipu Topology Map
+# Hum Topology Map
 
 ```mermaid
 flowchart TB

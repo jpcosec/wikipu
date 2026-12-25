@@ -7,10 +7,10 @@ compliance:
   failing_standards: []
 ---
 
-This FAQ answers the recurring questions that agents and developers hit when they first work with Wikipu. Use it for quick clarification, then follow the `see_also` pointers to the canonical standards, concepts, or how-to pages.
+This FAQ answers the recurring questions that agents and developers hit when they first work with Hum. Use it for quick clarification, then follow the `see_also` pointers to the canonical standards, concepts, or how-to pages.
 
 **Q:** Why a knowledge graph instead of just a file tree?
-**A:** A file tree encodes location but not meaning. The graph gives every node typed relationships, so both humans and agents can ask structural questions like what depends on a node or whether a proposed module duplicates existing intent before touching code. `see_also:` `wiki/concepts/how_wikipu_works.md`
+**A:** A file tree encodes location but not meaning. The graph gives every node typed relationships, so both humans and agents can ask structural questions like what depends on a node or whether a proposed module duplicates existing intent before touching code. `see_also:` `wiki/concepts/how_hum_works.md`
 
 **Q:** What is the difference between `wiki/` and `desk/`?
 **A:** `wiki/` is current truth and durable documentation. `desk/` is the operational surface for active work such as boards, proposals, gates, and sessions; it is mutable and intentionally ephemeral. `see_also:` `wiki/standards/house_rules.md`
@@ -25,7 +25,7 @@ This FAQ answers the recurring questions that agents and developers hit when the
 **A:** Inside the topology means the repository boundary itself: source, tests, wiki, plan docs, and other repo-local artifacts. If a change stays within that boundary and can be reverted through git, it remains inside the topology. `see_also:` `wiki/standards/house_rules.md`
 
 **Q:** Why was `00_INDEX_MOC.md` renamed to `Index.md`?
-**A:** `Index.md` is a semantic entrypoint name, while `00_INDEX_MOC.md` depended on tool-specific jargon and sort-order hacks. Wikipu now uses `Index.md` for navigational entrypoints in `wiki/` domains and `Board.md` for operational entrypoints in work surfaces. `see_also:` `wiki/standards/house_rules.md`
+**A:** `Index.md` is a semantic entrypoint name, while `00_INDEX_MOC.md` depended on tool-specific jargon and sort-order hacks. Hum now uses `Index.md` for navigational entrypoints in `wiki/` domains and `Board.md` for operational entrypoints in work surfaces. `see_also:` `wiki/standards/house_rules.md`
 
 **Q:** When should I commit?
 **A:** Commit once per resolved atomic unit of work or one coherent structural change. A commit is a claim that the system is valid at that granularity, not a snapshot of half-finished edits. `see_also:` `wiki/standards/house_rules.md`
@@ -40,7 +40,7 @@ This FAQ answers the recurring questions that agents and developers hit when the
 **A:** Encode the friction rather than silently working around it. If a rule is wrong, unclear, or contradictory, update the canonical rule or add a durable decision record before the session closes. `see_also:` `wiki/standards/house_rules.md`
 
 **Q:** What is the Socratic methodology and why does this system use it?
-**A:** The Socratic method is the structured pre-implementation interrogation step that surfaces missing constraints, contradictions, and undefined assumptions before work begins. Wikipu uses it to turn vague plans into explicit, verifiable issue slices instead of discovering contradictions halfway through implementation. `see_also:` `wiki/how_to/use_socratic_methodology.md`
+**A:** The Socratic method is the structured pre-implementation interrogation step that surfaces missing constraints, contradictions, and undefined assumptions before work begins. Hum uses it to turn vague plans into explicit, verifiable issue slices instead of discovering contradictions halfway through implementation. `see_also:` `wiki/how_to/use_socratic_methodology.md`
 
 **Q:** How do I add a new module without breaking the topology?
 **A:** Start with a `TopologyProposal`, validate it against the graph, and only then scaffold and implement the module. The proposal-and-validation flow exists to prevent duplicate intent, conflicting I/O shapes, and undocumented topology drift. `see_also:` `wiki/how_to/design.md`

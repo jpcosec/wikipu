@@ -1,0 +1,19 @@
+name: atom-hum-core-for_whom
+path: desk/atoms/atom-hum-core-for_whom.md
+source_hash: 810391f63f626cf7b361263046b09bd8550cb28a1f108472efe7d28aa0ac4de9
+content_hash: 3b879585e0b66d0e6a3bd8cad21da8bdcc7fc0c220095562e9f691630c965318
+field_hashes:
+  id: d3b740daf301fc4f48c1855217074ec611c91ab3170f11578d0818fd447d21f7
+  title: b02320546ce8f87a5566b4b2bfb34e7df53c2d3358b69f5e6fef50139dc0584b
+  five_wh_one_plus: 8305e718bedf31054e243769182ea271c5448239cf1d4479bcbbc3dc97307915
+  answer: 7e51f38e9fde95ca3e1477157533f016762c99957853cb38ebd105ee083fec72
+  tags: eb69317f9763f619f31f9cbbf68420853950f13097b7516bac23afe8de20ae1c
+  provenance: 52fbed5a3a56220a76b47f79080be4fb1d9ce1599ea73173efa4693d12350766
+semantic_tags:
+- kind:mixed
+- project:hum-core
+- representation.markdown
+- source.document.markdown
+- source:legacy-brief
+- type.knowledge.atom
+- workspace.desk.atoms

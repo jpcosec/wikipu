@@ -5,7 +5,7 @@ identity:
 adr:
   decision_id: "004"
   status: "proposed"
-  context_summary: "The portable workflow/ template and wikipu's own standards exist in parallel. This ADR proposes modeling the workflow as an OWL ontology integrated into wikipu's knowledge graph."
+  context_summary: "The portable workflow/ template and hum's own standards exist in parallel. This ADR proposes modeling the workflow as an OWL ontology integrated into hum's knowledge graph."
 edges:
   - {target_id: "doc:wiki/adrs/Index.md", relation_type: "documents"}
   - {target_id: "doc:wiki/adrs/003_owl_integration.md", relation_type: "extends"}
@@ -16,14 +16,14 @@ compliance:
 
 # ADR 004: Workflow as OWL Ontology
 
-Models workflow rules and task management as an OWL ontology, unifying wikipu's standards with the portable workflow template.
+Models workflow rules and task management as an OWL ontology, unifying hum's standards with the portable workflow template.
 
 ## Context
 
-Wikipu has two parallel workflow representations:
+Hum has two parallel workflow representations:
 
 1. **Generic portable workflow/** — `workflow/AGENTS.md`, `workflow/STANDARDS.md`, rituals, pills
-2. **Wikipu-specific standards** — `wiki/standards/house_rules.md` with OP-1 through OP-10, WK rules
+2. **Hum-specific standards** — `wiki/standards/house_rules.md` with OP-1 through OP-10, WK rules
 
 These overlap in concept (roles, tasks, rituals, commits) but use different vocabularies and structures.
 
@@ -36,13 +36,13 @@ OWL provides a formal way to unify these into a single coherent model.
 
 ## Decision
 
-Model the workflow itself as an OWL ontology, integrated into wikipu's knowledge graph.
+Model the workflow itself as an OWL ontology, integrated into hum's knowledge graph.
 
 ### Workflow Concepts as OWL Classes
 
 ```turtle
-@prefix wikipu: <http://wikipu.org/ontology/> .
-@prefix workflow: <http://wikipu.org/workflow/> .
+@prefix hum: <http://hum.org/ontology/> .
+@prefix workflow: <http://hum.org/workflow/> .
 
 # === ROLES ===
 workflow:Agent           a  owl:Class .
@@ -173,9 +173,9 @@ task_has_commit(?t) :-
     workflow:hasCommit(?t, ?c).
 ```
 
-## Integration with Wikipu
+## Integration with Hum
 
-| Workflow Concept | Wikipu Mapping |
+| Workflow Concept | Hum Mapping |
 |-----------------|----------------|
 | Agent | Person or Agent node |
 | Task | Individual in quadstore |
@@ -185,7 +185,7 @@ task_has_commit(?t) :-
 | Commit | Git history link |
 | Standard | Rule in `wiki/standards/` |
 
-### Existing Wikipu Nodes to Extend
+### Existing Hum Nodes to Extend
 
 - `wiki/standards/house_rules.md` → `workflow:Standard` class
 - `wiki/adrs/*.md` → `workflow:DecisionRecord` class
@@ -211,7 +211,7 @@ task_has_commit(?t) :-
 
 ## Alternatives Considered
 
-1. **Keep workflow/ separate** — Already exists, works. But duplicates wikipu's standards.
+1. **Keep workflow/ separate** — Already exists, works. But duplicates hum's standards.
 
 2. **Merge workflow/ into wiki/standards/** — Keeps flat file structure, loses OWL modeling benefits.
 
@@ -236,5 +236,5 @@ task_has_commit(?t) :-
 ## References
 
 - `workflow/AGENTS.md` (current generic workflow)
-- `wiki/standards/house_rules.md` (wikipu-specific standards)
+- `wiki/standards/house_rules.md` (hum-specific standards)
 - `wiki/adrs/003_owl_integration.md` (OWL integration foundation)

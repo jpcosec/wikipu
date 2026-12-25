@@ -1,10 +1,10 @@
-"""Adapter for the current wikipu-owned energy service."""
+"""Adapter for the current hum-owned energy service."""
 
 from pathlib import Path
 
 import networkx as nx
 
-from wiki_compiler.energy import (
+from energy.monitor import (
     DRIFT_PENALTY_WEIGHT,
     run_energy_audit as _run_energy_audit,
 )
@@ -12,7 +12,7 @@ from wiki_compiler.energy import (
 
 def run_energy_audit(graph: nx.DiGraph, project_root: Path):
     from wiki_compiler.auditor import run_audit
-    from wiki_compiler.perception import build_status_report
+    from agent.perception import build_status_report
 
     face_analyzer_cls = None
     try:

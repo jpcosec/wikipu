@@ -1,0 +1,19 @@
+name: atom-hum-core-why
+path: desk/atoms/atom-hum-core-why.md
+source_hash: f6445b733ad7c9ad573e8779acd4b8f24ebf7a86013cc9f24b20953b4ab20ced
+content_hash: 76d82864491abe9c642da0aec9d24ff6168c6e0762b8616da3830f4c287c9b80
+field_hashes:
+  id: d817955b7a6c65a4baf03b77b56107377d409b13cf6f2db7977bd394cf0b8041
+  title: 922c7b8fceb7c109d96e44a916319c979acfdc2eaf5d9a4f71ffa7a66313c416
+  five_wh_one_plus: 1566d618b9ad05f5d6636ef68875b058a3311f288ab671709bb72d36b5dd1a5c
+  answer: 54bb84e68a158980b6ce4d553aa5463f557e78fe04c88bd521f02aa19551029b
+  tags: eb69317f9763f619f31f9cbbf68420853950f13097b7516bac23afe8de20ae1c
+  provenance: b2c3852e64a666ef1a973f9c861942c4253f9f9c848d0f8101a19fe9056d21c5
+semantic_tags:
+- kind:mixed
+- project:hum-core
+- representation.markdown
+- source.document.markdown
+- source:legacy-brief
+- type.knowledge.atom
+- workspace.desk.atoms

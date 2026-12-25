@@ -9,7 +9,7 @@ compliance:
   failing_standards: []
 ---
 
-This file defines the canonical librarian agent protocol for Wikipu. It gives agents a stable graph-first operating identity and points them to the house rules rather than letting wrappers redefine repo behavior.
+This file defines the canonical librarian agent protocol for Hum. It gives agents a stable graph-first operating identity and points them to the house rules rather than letting wrappers redefine repo behavior.
 
 # Skill: Knowledge Architect (Librarian Agent)
 

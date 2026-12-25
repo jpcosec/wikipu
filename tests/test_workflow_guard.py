@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from wiki_compiler.workflow_guard import FileChange
-from wiki_compiler.workflow_guard import guard_workflow
+from workflow.guard import FileChange
+from workflow.guard import guard_workflow
 
 
 def test_guard_requires_task_for_code_changes() -> None:

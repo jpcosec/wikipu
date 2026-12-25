@@ -14,9 +14,9 @@ compliance:
   failing_standards: []
 ---
 
-This is the front page of the Wikipu wiki. Start here when you need to understand where standards, workflows, reference material, concepts, and architectural decisions live.
+This is the front page of the Hum wiki. Start here when you need to understand where standards, workflows, reference material, concepts, and architectural decisions live.
 
-# Wikipu Index
+# Hum Index
 
 | Area | Purpose | Start here |
 |---|---|---|

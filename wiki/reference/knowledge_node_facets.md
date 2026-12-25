@@ -4,13 +4,13 @@ identity:
   node_type: "reference"
 edges:
   - {target_id: "file:src/wiki_compiler/contracts/__init__.py", relation_type: "documents"}
-  - {target_id: "doc:wiki/concepts/how_wikipu_works.md", relation_type: "documents"}
+  - {target_id: "doc:wiki/concepts/how_hum_works.md", relation_type: "documents"}
 compliance:
   status: "implemented"
   failing_standards: []
 ---
 
-This reference defines the node and facet vocabulary used throughout the Wikipu knowledge graph. Use it when you need to look up what a node type, edge, or facet field means rather than when you need an explanation of why the graph exists.
+This reference defines the node and facet vocabulary used throughout the Hum knowledge graph. Use it when you need to look up what a node type, edge, or facet field means rather than when you need an explanation of why the graph exists.
 
 ## Signature or Schema
 

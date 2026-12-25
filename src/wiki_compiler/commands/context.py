@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from ..context import render_context
+from wiki_compiler.context import render_context
 
 
 def handle_context(args: argparse.Namespace) -> None:

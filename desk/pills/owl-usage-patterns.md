@@ -16,8 +16,8 @@ lifecycle: current
 from owlready2 import *
 
 # Single world per session
-default_world.set_backend(filename="wikipu.sqlite3")
-onto = default_world.get_ontology("http://wikipu.org/ontology/")
+default_world.set_backend(filename="hum.sqlite3")
+onto = default_world.get_ontology("http://hum.org/ontology/")
 ```
 
 ## Pattern 2: Creating Classes
@@ -53,7 +53,7 @@ list(default_world.sparql("""
 ## Pattern 5: Export
 
 ```python
-onto.save(file="wikipu.owl", format="rdfxml")
+onto.save(file="hum.owl", format="rdfxml")
 ```
 
 ## Pattern 6: Observable Changes

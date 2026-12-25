@@ -37,8 +37,8 @@ from .node_templates import (
     extract_abstract,
     validate_template_sections,
 )
-from .perception import attach_git_facets as attach_git_metadata
-from .scanner import scan_python_sources
+from agent.perception import attach_git_facets as attach_git_metadata
+from ontology.facets.scanner import scan_python_sources
 
 
 TRANSCLUSION_REGEX = re.compile(r"!\[\[(.*?)\]\]")
@@ -95,7 +95,7 @@ def build_wiki(
                 )
             add_knowledge_node(graph, node)
 
-    from .scanner import scan_codebase
+    from sldb.core.ingest.scanner import scan_codebase
 
     for node in scan_codebase(
         project_root=root,
@@ -140,7 +140,7 @@ def build_wiki(
 
 def build_directory_skeleton(root: Path, project_root: Path) -> list[KnowledgeNode]:
     """Emit one directory node per directory under root, with contains edges to children."""
-    from .scanner import load_wikiignore_rules, match_ignore_reason
+    from sldb.core.ingest.scanner import load_wikiignore_rules, match_ignore_reason
 
     nodes: list[KnowledgeNode] = []
     ignore_rules = load_wikiignore_rules(project_root / ".wikiignore")

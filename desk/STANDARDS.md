@@ -7,7 +7,7 @@
 ## 1. The Multi-Surface Model
 
 ```
-wikipu/
+hum-core/
 ├── desk/          # Active work surface. Ephemeral — items deleted when resolved.
 │   ├── issues/   # Issue tracking + execution queue (The Board)
 │   ├── tasks/    # In-flight task artifacts

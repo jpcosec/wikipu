@@ -7,11 +7,11 @@ compliance:
   failing_standards: []
 ---
 
-Designing a new module or topology change in Wikipu means authoring a `TopologyProposal` before writing any code. The proposal is the formal blueprint that the `wiki-compiler` evaluates for orthogonality against the existing knowledge graph. This process enforces ID-1 (Orthogonality) and ID-6 (Traceable Causality).
+Designing a new module or topology change in Hum means authoring a `TopologyProposal` before writing any code. The proposal is the formal blueprint that the `wiki-compiler` evaluates for orthogonality against the existing knowledge graph. This process enforces ID-1 (Orthogonality) and ID-6 (Traceable Causality).
 
 # How to Design
 
-Designing a new module or topology change in Wikipu means authoring a `TopologyProposal` before writing any code. The proposal is the formal blueprint that the `wiki-compiler` evaluates for orthogonality against the existing knowledge graph. This process enforces ID-1 (Orthogonality) and ID-6 (Traceable Causality): every new element must prove it does not duplicate existing functionality and must trace to a deliberate, reviewed decision.
+Designing a new module or topology change in Hum means authoring a `TopologyProposal` before writing any code. The proposal is the formal blueprint that the `wiki-compiler` evaluates for orthogonality against the existing knowledge graph. This process enforces ID-1 (Orthogonality) and ID-6 (Traceable Causality): every new element must prove it does not duplicate existing functionality and must trace to a deliberate, reviewed decision.
 
 ## Prerequisites
 

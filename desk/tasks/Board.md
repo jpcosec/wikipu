@@ -1,9 +1,9 @@
-# Wikipu Tasks Board
+# Hum Tasks Board
 
 ## Current State Summary
 
 - Branch: `kgdb-ontology-split`
-- Objective: keep `wikipu` on external sibling `kgdb` + `ontology` packages after the in-repo split
+- Objective: keep `hum` on external sibling `kgdb` + `ontology` packages after the in-repo split
 - Baseline: extraction work has been atomized into `desk/tasks/` and the split is now in follow-up cleanup mode
 - Current phase: complete — boundary cleanup done, all split-package imports routed through adapters
 

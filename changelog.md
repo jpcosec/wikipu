@@ -42,7 +42,7 @@
 
 - resolved task `013-bootstrap-knowledge-organ`: Bootstrap `knowledge` organ
 
-- resolved task `012-map-current-wikipu-to-hum-knowledge`: Map current `wikipu` to `hum` / `knowledge`
+- resolved task `012-map-current-hum-to-hum-knowledge`: Map current `hum` to `hum` / `knowledge`
 
 - resolved task `011-spec-config-store`: Specify `config_store`
 
@@ -74,8 +74,8 @@
 
 ## 2026-04-24
 
-- resolved task `136-keep-energy-in-wikipu`: moved the authoritative energy contracts and runtime back under `src/wiki_compiler/`, switched the energy adapter to call the local implementation, added regression coverage for wikipu-owned energy signals, and deleted the implemented extraction plan docs from `drawers/` now that their work has been atomized into `desk/tasks/`
-- resolved tasks `132-scaffold-sibling-kgdb-repo`, `133-externalize-kgdb-dependency`, `134-scaffold-sibling-ontology-repo`, and `135-externalize-ontology-dependency`: extracted `kgdb` and `ontology` into sibling repos, switched `wikipu` to local editable uv sources for `kgdb`, `ontology`, and `sldb`, removed the in-repo package trees, and tightened contract loading so split-package imports no longer eagerly pull unrelated surfaces during startup
+- resolved task `136-keep-energy-in-hum`: moved the authoritative energy contracts and runtime back under `src/wiki_compiler/`, switched the energy adapter to call the local implementation, added regression coverage for hum-owned energy signals, and deleted the implemented extraction plan docs from `drawers/` now that their work has been atomized into `desk/tasks/`
+- resolved tasks `132-scaffold-sibling-kgdb-repo`, `133-externalize-kgdb-dependency`, `134-scaffold-sibling-ontology-repo`, and `135-externalize-ontology-dependency`: extracted `kgdb` and `ontology` into sibling repos, switched `hum` to local editable uv sources for `kgdb`, `ontology`, and `sldb`, removed the in-repo package trees, and tightened contract loading so split-package imports no longer eagerly pull unrelated surfaces during startup
 - resolved tasks `101-scaffold-kgdb-package`, `102-move-kgdb-base-contracts`, `103-move-graph-utils-to-kgdb`, `104-move-query-modules-to-kgdb`, `105-add-kgdb-cli-entrypoint`, and `106-scaffold-ontology-package`: added in-repo `kgdb` and `ontology` package scaffolds, moved kgdb contracts/graph/query surfaces behind compatibility shims, exposed a working `kgdb` CLI, and updated packaging discovery so editable installs expose the new packages
 - resolved tasks `107-move-ontology-domain-contracts` and `111-move-energy-audit-to-ontology`: moved domain contracts into `src/ontology/contracts/` with compatibility shims, updated `kgdb` node binding to use ontology facet contracts, moved energy audit logic into `src/ontology/energy/audit.py`, and kept the old `wiki_compiler` imports working through shims
 - resolved tasks `108-move-owl-reasoner-to-ontology`, `109-move-owl-backend-to-ontology`, and `110-move-owl-auditor-to-ontology`: moved the OWL reasoning lane into `src/ontology/reasoning/`, including the reasoner, backend package, and OWL audit check, while preserving the old `wiki_compiler` import paths through shims

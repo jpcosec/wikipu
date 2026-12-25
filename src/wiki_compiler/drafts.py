@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 
 from .adapters import iter_knowledge_nodes, load_graph
-from .manifest import load_manifest, compute_content_hash
-from .ingest import ingest_raw_sources
+from sldb.core.ingest.manifest import load_manifest, compute_content_hash
+from sldb.core.ingest.engine import ingest_raw_sources
 
 
 def detect_stale_nodes(graph_path: Path, manifest_path: Path) -> list[str]:
@@ -66,11 +66,11 @@ def write_stale_drafts(
         # For simplicity, let's call ingest on the parent of each source and filter
         written.extend(
             ingest_raw_sources(
-                source_dir=source_path.parent,
-                dest_dir=drafts_dir,
-                project_root=project_root,
+                src_dir=source_path.parent,
+                dst_dir=drafts_dir,
+                root=project_root,
                 overwrite=True,
-                manifest_path=manifest_path,
+                m_path=manifest_path,
             )
         )
 

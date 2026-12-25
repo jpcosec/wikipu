@@ -8,8 +8,8 @@ import json
 import sys
 from pathlib import Path
 
-from ..adapters import OwlConflictCheck, get_world, load_graph
-from ..auditor import run_audit
+from wiki_compiler.adapters import OwlConflictCheck, get_world, load_graph
+from energy.monitor import run_energy_audit as run_audit
 
 
 def handle_audit(args: argparse.Namespace) -> None:

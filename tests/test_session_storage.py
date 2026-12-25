@@ -1,7 +1,7 @@
 from __future__ import annotations
 from pathlib import Path
 import pytest
-from wiki_compiler.session_storage import save_session_log, load_session_log, list_sessions, get_latest_session
+from agent.memory import save_session_log, load_session_log, list_sessions, get_latest_session
 from wiki_compiler.contracts import SessionLog
 
 def test_session_storage_crud(tmp_path: Path):

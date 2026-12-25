@@ -26,6 +26,6 @@ Validates one authored wiki artifact against the implemented frontmatter, abstra
 ## Usage Examples
 
 ```bash
-wiki-compiler validate-wiki --path wiki/concepts/how_wikipu_works.md
+wiki-compiler validate-wiki --path wiki/concepts/how_hum_works.md
 wiki-compiler validate-wiki --path wiki/adrs/002_documentation_consolidation.md
 ```

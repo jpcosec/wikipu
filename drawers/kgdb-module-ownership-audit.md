@@ -16,7 +16,7 @@ This audit classifies current `src/wiki_compiler/` modules by where they should 
 
 - `kgdb`: pure graph database — storage, traversal, generic query engine, base graph contracts
 - `ontology`: domain knowledge above the graph — OWL, facets, energy, cleansing rules, wiki document types
-- `wikipu`: curation, workspace, orchestration, CLI
+- `hum`: curation, workspace, orchestration, CLI
 - `split`: mixed module; needs to be split into its respective cores before extraction
 
 The critical distinction: `kgdb` has no opinion about what nodes mean. `ontology` interprets them through domain knowledge.
@@ -37,30 +37,30 @@ The critical distinction: `kgdb` has no opinion about what nodes mean. `ontology
 | `facet_validator.py` | ontology | facet proposal validation; encodes domain semantics of facet orthogonality |
 | `registry.py` | ontology | FacetRegistry with domain-specific facet definitions |
 | `contracts.py` | split | re-exports from contracts/; see contracts/ breakdown below |
-| `builder.py` | split | graph-assembly core (edges from markdown, compliance score) → ontology; wiki compilation, zone orchestration, source selection → wikipu |
-| `context.py` | split | graph neighborhood traversal → kgdb; task hydration, checklist rendering → wikipu |
-| `scanner.py` | split | code/entity extraction feeds ontology; project scanning policy, exclusion rules → wikipu |
+| `builder.py` | split | graph-assembly core (edges from markdown, compliance score) → ontology; wiki compilation, zone orchestration, source selection → hum |
+| `context.py` | split | graph neighborhood traversal → kgdb; task hydration, checklist rendering → hum |
+| `scanner.py` | split | code/entity extraction feeds ontology; project scanning policy, exclusion rules → hum |
 | `protocols.py` | split | interface definitions follow their respective boundary |
 | `__init__.py` | split | package surface changes after split |
-| `coordinator.py` | wikipu | coordinates repo workflow; not graph storage or domain interpretation |
-| `perception.py` | wikipu | zone contracts and git-backed workspace perception |
-| `auditor.py` | wikipu | compliance reporting across workspace; not graph storage |
-| `main.py` | wikipu | CLI composition for the full curation workflow |
-| `query_server.py` | wikipu | serving/query entrypoint; policy-level access to kgdb and ontology |
-| `scaffolder.py` | wikipu | project bootstrapping |
-| `curate.py` | wikipu | explicit curation workflow |
-| `ingest.py` | wikipu | raw-to-curated ingestion policy |
-| `manifest.py` | wikipu | raw source manifest management |
-| `drafts.py` | wikipu | draft lifecycle |
-| `trails.py` | wikipu | trail artifacts |
-| `gates.py` | wikipu | human approval surface |
-| `session_storage.py` | wikipu | session state |
-| `workflow_guard.py` | wikipu | workflow enforcement |
-| `sync_gate.py` | wikipu | operational synchronization control |
-| `preflight.py` | wikipu | repo/process checks |
-| `artifact_validation.py` | wikipu | authored artifact validation |
-| `validator.py` | wikipu | topology proposal validation is a curation concern |
-| `node_templates.py` | wikipu | wiki authoring templates |
+| `coordinator.py` | hum | coordinates repo workflow; not graph storage or domain interpretation |
+| `perception.py` | hum | zone contracts and git-backed workspace perception |
+| `auditor.py` | hum | compliance reporting across workspace; not graph storage |
+| `main.py` | hum | CLI composition for the full curation workflow |
+| `query_server.py` | hum | serving/query entrypoint; policy-level access to kgdb and ontology |
+| `scaffolder.py` | hum | project bootstrapping |
+| `curate.py` | hum | explicit curation workflow |
+| `ingest.py` | hum | raw-to-curated ingestion policy |
+| `manifest.py` | hum | raw source manifest management |
+| `drafts.py` | hum | draft lifecycle |
+| `trails.py` | hum | trail artifacts |
+| `gates.py` | hum | human approval surface |
+| `session_storage.py` | hum | session state |
+| `workflow_guard.py` | hum | workflow enforcement |
+| `sync_gate.py` | hum | operational synchronization control |
+| `preflight.py` | hum | repo/process checks |
+| `artifact_validation.py` | hum | authored artifact validation |
+| `validator.py` | hum | topology proposal validation is a curation concern |
+| `node_templates.py` | hum | wiki authoring templates |
 
 ## Audit: contracts/ package
 
@@ -72,8 +72,8 @@ The critical distinction: `kgdb` has no opinion about what nodes mean. `ontology
 | `contracts/energy.py` | ontology | SystemicEnergy, EnergyReport, ZoneContract — domain energy and zone contracts |
 | `contracts/wiki_nodes.py` | ontology | ConceptDoc, HowToDoc, DocStandardDoc, ReferenceDoc, IndexDoc, ADRDoc, SelfDocDoc — document type taxonomy |
 | `contracts/proposals.py` | ontology | AuditFinding, FacetProposal, FacetOrthogonalityReport, TopologyProposal, CollisionReport, ArtifactValidationFinding, CleansingProposal, CleansingReport — domain proposal contracts |
-| `contracts/tasks.py` | wikipu | TaskDoc — task management contract |
-| `contracts/tracking.py` | wikipu | RawSourceEntry, RawSourceManifest, GateRow, GateTable, CycleRecord, CycleHistory, TrailArtifact, TrailCollection, SessionLog, ContextRequest, ChecklistItem, Checklist, ContextBundle — operational tracking |
+| `contracts/tasks.py` | hum | TaskDoc — task management contract |
+| `contracts/tracking.py` | hum | RawSourceEntry, RawSourceManifest, GateRow, GateTable, CycleRecord, CycleHistory, TrailArtifact, TrailCollection, SessionLog, ContextRequest, ChecklistItem, Checklist, ContextBundle — operational tracking |
 | `contracts/__init__.py` | split | re-export surface must be revised after split |
 
 ## First extraction candidates for kgdb
@@ -103,12 +103,12 @@ These have no workspace assumptions and import only kgdb primitives:
 
 These mix concerns from two or more layers:
 
-- `builder.py` — graph edge building (ontology) + wiki compilation + zone orchestration (wikipu)
-- `context.py` — graph neighborhood traversal (kgdb) + task/checklist hydration (wikipu)
-- `scanner.py` — entity extraction (feeds ontology) + project scanning policy (wikipu)
-- `facet_validator.py` — facet validation logic (ontology) + collision state management (consider if state belongs in wikipu)
-- `cleanser.py` — mostly ontology, but `apply_cleansing_proposal` executes filesystem operations (wikipu)
+- `builder.py` — graph edge building (ontology) + wiki compilation + zone orchestration (hum)
+- `context.py` — graph neighborhood traversal (kgdb) + task/checklist hydration (hum)
+- `scanner.py` — entity extraction (feeds ontology) + project scanning policy (hum)
+- `facet_validator.py` — facet validation logic (ontology) + collision state management (consider if state belongs in hum)
+- `cleanser.py` — mostly ontology, but `apply_cleansing_proposal` executes filesystem operations (hum)
 
 ## Suggested next implementation artifacts
 
-After this audit, the extraction was atomized into `desk/tasks/` and executed. Remaining follow-up now lives on `desk/tasks/Board.md`, with energy re-ownership tracked by `desk/tasks/136-keep-energy-in-wikipu.md`.
+After this audit, the extraction was atomized into `desk/tasks/` and executed. Remaining follow-up now lives on `desk/tasks/Board.md`, with energy re-ownership tracked by `desk/tasks/136-keep-energy-in-hum.md`.

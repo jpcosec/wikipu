@@ -7,7 +7,7 @@ compliance:
   failing_standards: []
 ---
 
-Canonical structure definitions for every artifact type in the Wikipu ecosystem. Each document defines the frontmatter schema and required body sections for one artifact. These definitions are the ground truth for authoring, validation, and automated checking.
+Canonical structure definitions for every artifact type in the Hum ecosystem. Each document defines the frontmatter schema and required body sections for one artifact. These definitions are the ground truth for authoring, validation, and automated checking.
 
 | Artifact | File | Zone | Frontmatter |
 |---|---|---|---|
